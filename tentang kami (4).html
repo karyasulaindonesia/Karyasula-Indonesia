@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0" id="viewportMeta">
+<meta name="description" content="Kenali profil, visi, misi, dan perjalanan CV Karyasula Indonesia Steel.">
+<title>Tentang Kami | CV Karyasula Indonesia Steel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--red:#e50914;--red2:#b80710;--ink:#171b26;--muted:#647084;--paper:#f7f8fb;--white:#fff;--line:#e8ebf0;--shadow:0 18px 55px rgba(19,31,51,.10);--radius:22px}*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.65;overflow-x:hidden}a{color:inherit;text-decoration:none}
+
+/* NAVBAR SAMA PERSIS DENGAN INDEX.HTML */
+.navbar{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);position:fixed;top:0;left:0;width:100%;min-height:94px;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;border-bottom:1px solid rgba(226,232,240,.8);box-shadow:0 8px 30px rgba(19,25,38,.06);z-index:1000;box-sizing:border-box}
+.navbar *,.navbar *::before,.navbar *::after{box-sizing:border-box}
+.logo-area{display:flex;align-items:center;gap:14px;text-decoration:none;max-width:75%;min-width:0;flex:0 1 auto}
+.logo-area img{height:48px;width:auto;flex-shrink:0}
+.logo-text{min-width:0}
+.logo-text .title{font-weight:800;font-size:clamp(13px,1.15vw,19px);letter-spacing:-.35px;color:#171b26;display:block;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-text .subtitle{font-weight:600;font-size:10px;color:#727989;text-transform:uppercase;letter-spacing:1px;display:block}
+.menu-toggle{display:none;background:none;border:none;font-size:22px;color:#171b26;cursor:pointer;padding:5px}
+.nav-links{display:flex;gap:clamp(14px,2.1vw,32px);align-items:center;list-style:none;margin:0;padding:0}
+.nav-links a{position:relative;text-decoration:none;color:#1E293B;font-weight:700;font-size:13px;letter-spacing:.15px;text-transform:uppercase;transition:color .25s ease,transform .25s ease}
+.nav-links a:not(.btn-cta)::after{content:"";position:absolute;left:0;right:100%;bottom:-10px;height:3px;border-radius:5px;background:var(--red);transition:right .25s ease}
+.nav-links a:not(.btn-cta):hover::after,.nav-links a.active:not(.btn-cta)::after{right:0}
+.nav-links a:hover,.nav-links a.active{color:var(--red);transform:translateY(-1px)}
+.nav-links .btn-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 23px;border-radius:9px;background:linear-gradient(135deg,#f01420,#c90814);color:white !important;font-weight:700 !important;box-shadow:0 8px 20px rgba(229,9,20,.18);text-align:center;transition:all .2s}
+.nav-links .btn-cta:hover{background:linear-gradient(135deg,#c90814,#a80710);transform:translateY(-2px)}
+.nav-links .btn-cta i{font-size:15px}
+.language-switch{display:flex;align-items:center;gap:7px}
+.language-switch select{border:1px solid #e6e8ed;border-radius:9px;background:#fff;color:#293244;padding:11px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.device-settings{position:relative}
+.settings-trigger{display:inline-flex;align-items:center;gap:8px;border:1px solid #e6e8ed;border-radius:9px;background:#fff;color:#293244;padding:11px 13px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:.2s ease}
+.settings-trigger:hover,.settings-trigger[aria-expanded="true"]{border-color:#e50914;color:#c90814;background:#fff7f8}
+.settings-trigger i{font-size:15px}
+.device-menu{display:none;position:absolute;top:calc(100% + 12px);right:0;width:205px;padding:9px;background:#fff;border:1px solid #eceef2;border-radius:13px;box-shadow:0 16px 40px rgba(18,25,40,.16);z-index:1200}
+.device-menu.open{display:block;animation:deviceMenuIn .16s ease-out}
+@keyframes deviceMenuIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.device-option{display:flex;align-items:center;gap:11px;width:100%;padding:10px 11px;border:0;border-radius:8px;background:transparent;color:#394253;text-align:left;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.device-option i{width:17px;color:#d20c1b;text-align:center}
+.device-option:hover,.device-option.selected{background:#fff0f1;color:#bd0712}
+.device-status{display:block;margin:7px 5px 2px;padding:9px 6px 2px;border-top:1px solid #edf0f4;color:#8a91a0;font-size:10px}
+
+@media (min-width:1101px){
+  .navbar{flex-wrap:nowrap;gap:18px;padding-left:3.5%;padding-right:3.5%}
+  .menu-toggle{display:none !important}
+  .nav-links{position:static;display:flex;flex:1 1 auto;justify-content:flex-end;flex-direction:row;flex-wrap:nowrap;gap:clamp(8px,1.05vw,18px);width:auto;max-height:none;overflow:visible;border:0;box-shadow:none;background:transparent;white-space:nowrap}
+  .nav-links li{width:auto;border:0}
+  .nav-links a{width:auto;padding:8px 0;font-size:clamp(10px,.78vw,12px)}
+  .nav-links .btn-cta{width:auto;margin:0;padding:11px 13px}
+  .language-switch{width:auto;flex:0 0 auto}
+  .language-switch select{width:auto;padding:9px 8px;font-size:11px}
+  .device-settings{width:auto;flex:0 0 auto}
+  .settings-trigger{padding:9px 10px;font-size:11px;white-space:nowrap}
+}
+@media (max-width:1100px){
+  .navbar{min-height:76px;padding:10px 5%;gap:12px}
+  .menu-toggle{display:block;flex:0 0 auto;margin-left:auto;font-size:24px}
+  .nav-links{position:absolute;top:100%;left:0;right:0;width:100%;display:none;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0 0 14px;background:rgba(255,255,255,.99);border-bottom:2px solid var(--red);box-shadow:0 16px 25px rgba(20,28,45,.12)}
+  .nav-links.active{display:flex}
+  .nav-links li{display:block;width:100%;flex:0 0 auto;border-top:1px solid #E2E8F0}
+  .nav-links a{display:flex;align-items:center;width:100%;padding:13px 6%;white-space:normal}
+  .nav-links .btn-cta{display:flex;align-items:center;justify-content:center;width:calc(100% - 12%);margin:10px 6%}
+  .language-switch{display:block;width:100%}
+  .language-switch select{display:block;width:100%;padding:13px 6%;border:0;border-radius:0;text-align:left}
+  .device-settings{display:block;width:100%}
+  .settings-trigger{display:flex;width:100%;padding:13px 6%;border:0;border-radius:0;background:#fff;text-align:left}
+  .device-menu{position:static;width:auto;margin:0 6% 12px;box-shadow:none;border-radius:10px}
+  .nav-links a:not(.btn-cta)::after{display:none}
+}
+@media (max-width:480px){
+  .navbar{min-height:70px;padding:9px 4%}
+  .logo-area{max-width:calc(100% - 48px);gap:8px}
+  .logo-area img{height:35px}
+  .logo-text .title{max-width:calc(100vw - 105px);font-size:10px}
+  .logo-text .subtitle{font-size:7px}
+  .menu-toggle{font-size:23px;padding:7px}
+  .nav-links,.nav-links.active{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px)}
+}
+@media(min-width:993px){
+  body.preview-mobile .navbar,body.preview-mobile main,body.preview-mobile .main-footer{max-width:390px;margin-left:auto;margin-right:auto}
+  body.preview-tablet .navbar,body.preview-tablet main,body.preview-tablet .main-footer{max-width:820px;margin-left:auto;margin-right:auto}
+}
+
+/* HERO & KONTEN TENTANG KAMI (MENYESUAIKAN STYLE MODERN RED & WHITE INDEX.HTML) */
+#publicPage{padding-top:94px}
+@media(max-width:1100px){#publicPage{padding-top:76px}}
+@media(max-width:480px){#publicPage{padding-top:70px}}
+.hero{min-height:520px;position:relative;display:flex;align-items:center;overflow:hidden;background:#171b26 center/cover no-repeat;color:white}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(15,20,32,.92) 0%,rgba(15,20,32,.66) 56%,rgba(15,20,32,.22) 100%)}
+.hero:after{content:"";position:absolute;top:0;right:0;width:14%;height:100%;pointer-events:none;background:linear-gradient(135deg,transparent 0 35%,rgba(229,9,20,.82) 35% 58%,rgba(185,0,12,.62) 58% 72%,transparent 72%);opacity:.85}
+.hero-inner{position:relative;z-index:1;width:min(1160px,88%);margin:auto;padding:100px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;background:linear-gradient(135deg,#f01420,#bd0712);box-shadow:0 8px 22px rgba(229,9,20,.22);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:800}
+.hero h1{font:800 clamp(34px,5vw,62px)/1.12 'Segoe UI',system-ui,sans-serif;letter-spacing:-1.2px;max-width:820px;margin:20px 0 18px}
+.hero p{max-width:650px;color:#e2e8f0;font-size:16px;line-height:1.7}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pill{display:inline-flex;align-items:center;gap:9px;border-radius:10px;padding:14px 24px;background:linear-gradient(135deg,#f01420,#c90814);box-shadow:0 10px 24px rgba(229,9,20,.24);color:white;font-size:13px;font-weight:700;transition:transform .25s ease}
+.pill:hover{transform:translateY(-2px)}
+.pill.outline{background:rgba(255,255,255,.10);backdrop-filter:blur(6px);box-shadow:none;border:1px solid rgba(255,255,255,.65)}
+.wrap{width:min(1160px,88%);margin:auto}.intro{padding:100px 0 85px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.section-kicker{color:var(--red);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.intro h2,.section-head h2{font:800 clamp(26px,3.4vw,40px)/1.18 'Segoe UI',system-ui,sans-serif;letter-spacing:-.7px;margin:12px 0 18px;color:#171b26}.lead{font-size:17px;color:#343946;font-weight:600}.intro-copy p,.content-section p{color:var(--muted)}.intro-image{height:430px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#e2e6eb}.intro-image img{width:100%;height:100%;object-fit:cover}.section{padding:86px 0}.section.alt{background:white}.section-head{text-align:center;max-width:730px;margin:0 auto 48px}.section-head p{color:var(--muted)}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.value-card{background:white;padding:34px 30px;border:1px solid #eceef2;border-bottom:4px solid #eceef2;border-radius:16px;box-shadow:0 8px 28px rgba(20,28,45,.04);transition:all .3s ease}.value-card:hover{transform:translateY(-6px);border-bottom-color:var(--red);box-shadow:0 16px 36px rgba(20,28,45,.09)}.value-card .ico{width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:rgba(229,9,20,.08);color:var(--red);font-size:22px}.value-card h3{font:700 18px 'Segoe UI',system-ui,sans-serif;margin:20px 0 10px;color:#171b26}.value-card p{color:var(--muted);font-size:14px;margin:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.split img{width:100%;height:380px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}.split h2{font:800 clamp(26px,3.4vw,40px)/1.2 'Segoe UI',system-ui,sans-serif;letter-spacing:-.7px;color:#171b26}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.gallery img{width:100%;height:250px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(20,28,45,.06)}.closing{padding:80px 0;background:linear-gradient(115deg,#171b26,#292f3d);color:white;text-align:center}.closing h2{font:800 clamp(26px,3.4vw,40px) 'Segoe UI',system-ui,sans-serif;letter-spacing:-.7px;margin:0 0 12px}.closing p{color:#cbd5e1;margin-bottom:26px}.compact-layout .section{padding-top:58px;padding-bottom:58px}.compact-layout .intro{padding-top:70px;padding-bottom:60px}.compact-layout .intro-image{height:340px}.compact-layout .value-card{padding:23px}
+
+/* FOOTER SAMA PERSIS DENGAN INDEX.HTML */
+.main-footer{background:#171b26;color:white;padding:70px 6% 30px 6%;font-size:14px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;margin-bottom:40px}
+.footer-logo-area{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.footer-logo-area img{height:42px;width:auto}
+.footer-logo-area h3{font-size:15px;font-weight:800;margin:0;color:white}
+.footer-info p{color:#94A3B8;line-height:1.6;margin:10px 0;display:flex;align-items:center;gap:12px}
+.footer-info i{color:var(--red);width:16px}
+.footer-bottom{border-top:1px solid #334155;padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;color:#64748B;font-size:12px}
+.gate{cursor:pointer;color:#64748B;font-weight:600;transition:color .2s}
+.gate:hover{color:var(--red)}
+
+/* EDITOR (TETAP SAMA SEPERTI SEBELUMNYA) */
+.modal{position:fixed;inset:0;background:rgba(8,14,24,.72);z-index:1200;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.dialog{background:white;width:min(470px,100%);padding:30px;border-radius:22px;box-shadow:var(--shadow)}.dialog h2{font:700 24px 'Segoe UI',system-ui,sans-serif;margin:0 0 8px}.dialog p{color:var(--muted);font-size:13px}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:12px;font-weight:800;color:#465165}.field input,.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid #dce1e8;border-radius:10px;font:inherit;font-size:13px;background:white;color:var(--ink)}.field textarea{min-height:95px;resize:vertical}.btn{border:0;border-radius:10px;background:var(--red);color:white;padding:12px 17px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.secondary{background:#eef0f4;color:#344054}.btn.danger{background:#fff0ef;color:#bd2828}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.editor{position:fixed;inset:0;z-index:1300;background:#f3f5f8;display:none;overflow:auto}.editor.show{display:block}.editor-head{position:sticky;top:0;background:#171b26;color:white;padding:14px 4%;display:flex;justify-content:space-between;align-items:center;gap:15px;z-index:3}.editor-head strong{font-size:14px}.editor-body{width:min(1100px,94%);margin:28px auto 70px}.editor-note{background:#fff8e8;border:1px solid #f3d99d;padding:13px 16px;border-radius:12px;font-size:12px;color:#70521a;margin-bottom:20px}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:white;border:1px solid #e5e9ef;border-radius:16px;padding:22px;margin-bottom:16px}.panel h3{font-size:15px;margin:0 0 14px}.panel.full{grid-column:1/-1}.uploadline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.uploadline input{max-width:100%}.section-edit{border:1px solid #e5e9ef;border-radius:13px;padding:16px;margin:12px 0;background:#fbfcfd}.section-edit-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.status{font-size:13px;font-weight:600;color:#647084;margin-left:8px}.status.ok{color:#15803d}.status.err{color:#bd2828}.hidden{display:none!important}
+@media(max-width:800px){.hero{min-height:470px}.hero-inner{padding:70px 0}.intro,.split{grid-template-columns:1fr;gap:30px;padding-top:65px;padding-bottom:60px}.intro-image{height:320px}.values{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:190px}.section{padding:65px 0}.editor-grid{grid-template-columns:1fr}.panel.full{grid-column:auto}}
+@media(max-width:520px){.hero h1{font-size:32px}.hero p{font-size:14px}.values,.gallery{grid-template-columns:1fr}.gallery img{height:230px}.intro-image{height:260px}.editor-head{align-items:flex-start;flex-direction:column}.editor-head .btnrow{margin:0}}
+</style>
+</head>
+<body>
+<!-- NAVBAR SAMA PERSIS DENGAN INDEX.HTML -->
+<nav class="navbar">
+    <a href="index.html" class="logo-area">
+        <img src="logo%20ksl.png" alt="Logo CV Karyasula Indonesia Steel" onerror="this.style.display='none'">
+        <div class="logo-text">
+            <span class="title">CV KARYASULA INDONESIA STEEL</span>
+            <span class="subtitle">High-tech Manufacturing</span>
+        </div>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-i18n="nav_home">Beranda</a></li>
+        <li><a href="index.html#layanan" data-i18n="nav_services">Layanan</a></li>
+        <li><a class="active" href="tentang%20kami.html" data-i18n="nav_about">Tentang Kami</a></li>
+        <li><a href="kontak.html" data-i18n="nav_contact">Kontak</a></li>
+        <li><a href="#" onclick="aksesPelayananADM(event)" data-i18n="nav_admin">Pelayanan ADM</a></li>
+        <li class="language-switch"><select id="languageSelect" aria-label="Pilih bahasa"><option value="id">🇮🇩 Indonesia</option><option value="en">🇬🇧 English</option></select></li>
+        <li class="device-settings">
+            <button type="button" class="settings-trigger" id="settingsTrigger" aria-expanded="false" aria-controls="deviceMenu" aria-label="Pengaturan tampilan">
+                <i class="fa-solid fa-gear"></i><span data-i18n="nav_view"> Tampilan</span>
+            </button>
+            <div class="device-menu" id="deviceMenu">
+                <button type="button" data-view="auto" class="device-option" data-i18n="view_auto"><i class="fa-solid fa-wand-magic-sparkles"></i> Otomatis</button>
+                <button type="button" data-view="mobile" class="device-option" data-i18n="view_mobile"><i class="fa-solid fa-mobile-screen-button"></i> HP</button>
+                <button type="button" data-view="tablet" class="device-option" data-i18n="view_tablet"><i class="fa-solid fa-tablet-screen-button"></i> Tablet</button>
+                <button type="button" data-view="desktop" class="device-option" data-i18n="view_desktop"><i class="fa-solid fa-desktop"></i> Desktop</button>
+                <span class="device-status" id="txtStatusMode">Tampilan otomatis</span>
+            </div>
+        </li>
+        <li><a href="https://wa.me/62214222050?text=Halo%20CV%20Karyasula%20Indonesia%20Steel%2C%20saya%20ingin%20meminta%20penawaran.%20Mohon%20informasikan%20detail%20layanan%20dan%20estimasi%20harganya." class="btn-cta" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="nav_quote">Minta Penawaran</span></a></li>
+    </ul>
+</nav>
+
+<main id="publicPage">
+<section class="hero" id="hero" style="background-image:linear-gradient(90deg,#171b26,#171b26)"><div class="hero-inner"><div class="eyebrow" id="eyebrow">MENGENAL KAMI LEBIH DEKAT</div><h1 id="heroTitle">Membangun Solusi Industri dengan Presisi dan Integritas.</h1><p id="heroIntro">Kami menghadirkan solusi manufaktur, rekayasa, dan fabrikasi baja yang mengutamakan kualitas, ketepatan, serta kemitraan jangka panjang.</p><div class="hero-actions"><a class="pill" href="index.html#layanan"><span id="heroBtnServices">Jelajahi Layanan</span> <i class="fa-solid fa-arrow-right"></i></a><a class="pill outline" href="https://wa.me/62214222050" target="_blank" rel="noopener"><span id="heroBtnDiscuss">Diskusikan Kebutuhan Anda</span></a></div></div></section>
+<section class="wrap intro"><div class="intro-copy"><div class="section-kicker" id="introKicker">PROFIL PERUSAHAAN</div><h2 id="introTitle">Mitra manufaktur yang memahami kebutuhan industri.</h2><p class="lead" id="introLead">CV Karyasula Indonesia Steel hadir untuk mendukung kebutuhan industri melalui pengerjaan yang terencana, presisi, dan berorientasi pada hasil.</p><p id="introBody">Dengan semangat inovasi dan komitmen terhadap mutu, kami membangun hubungan kerja yang profesional serta memberikan perhatian pada setiap detail pekerjaan.</p></div><div class="intro-image"><img id="introImage" src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1200&q=85" alt="Aktivitas manufaktur industri"></div></section>
+<section class="section alt"><div class="wrap"><div class="section-head"><div class="section-kicker" id="valuesKicker">NILAI KAMI</div><h2 id="valuesTitle">Prinsip yang menjadi dasar setiap pekerjaan.</h2><p id="valuesIntro">Kami percaya hasil terbaik lahir dari standar kerja yang jelas, komunikasi terbuka, dan tanggung jawab.</p></div><div class="values" id="valuesGrid"></div></div></section>
+<section class="section"><div class="wrap split"><div><div class="section-kicker" id="visionKicker">ARAH DAN TUJUAN</div><h2 id="visionTitle">Bertumbuh bersama industri Indonesia.</h2><p id="visionBody">Kami ingin menjadi mitra yang dapat diandalkan dalam mendukung kemajuan industri melalui solusi rekayasa dan manufaktur yang relevan.</p><h3 id="missionTitle">Misi Kami</h3><p id="missionBody">Mengutamakan kualitas dan keselamatan kerja, mengembangkan proses yang efisien, serta membangun kemitraan yang saling menguatkan.</p></div><img id="visionImage" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85" alt="Teknologi dan proses manufaktur"></div></section>
+<section class="section alt" id="gallerySection"><div class="wrap"><div class="section-head"><div class="section-kicker" id="galleryKicker">GALERI</div><h2 id="galleryTitle">Sekilas aktivitas dan kapabilitas kami.</h2><p id="galleryIntro">Dokumentasi pilihan yang menggambarkan semangat kerja dan perhatian kami terhadap detail.</p></div><div class="gallery" id="galleryGrid"></div></div></section>
+<section class="closing"><div class="wrap"><h2 id="closingTitle">Mari wujudkan kebutuhan industri Anda.</h2><p id="closingBody">Ceritakan kebutuhan proyek Anda. Tim kami siap membantu mendiskusikan solusi yang tepat.</p><a class="pill" href="https://wa.me/62214222050" target="_blank" rel="noopener"><span id="closingBtnText">Hubungi Tim Kami</span> <i class="fa-solid fa-arrow-right"></i></a></div></section>
+</main>
+
+<!-- FOOTER SAMA PERSIS DENGAN INDEX.HTML -->
+<footer id="kontak" class="main-footer">
+    <div class="footer-grid">
+        <div class="footer-info">
+            <div class="footer-logo-area">
+                <img src="logo%20ksl.png" alt="Logo CV Karyasula Indonesia Steel" onerror="this.style.display='none'">
+                <h3>CV KARYASULA INDONESIA STEEL</h3>
+            </div>
+            <p data-i18n="footer_description">Menyediakan layanan pengerjaan manufaktur baja, permesinan presisi tinggi, dan pengerjaan kustomisasi skala industri berat nasional.</p>
+        </div>
+        <div class="footer-info">
+            <h4 data-i18n="footer_contact_title" style="text-transform: uppercase; border-left: 3px solid var(--red); padding-left: 10px; margin-bottom: 20px;">Informasi Kontak</h4>
+            <p><i class="fa-solid fa-location-dot"></i> <span id="txt_alamat">Jl. Industri Raya No. 45</span></p>
+            <p><i class="fa-solid fa-envelope"></i> <span id="txt_email">info@karyasula.com</span></p>
+            <p><i class="fa-solid fa-phone"></i> <span id="txt_telp">(021) 422 2050</span></p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div id="footerCopyright">&copy; 2026 CV Karyasula Indonesia Steel. All Rights Reserved.</div>
+        <div><span class="gate" id="openGate7">Open Gate 7</span></div>
+    </div>
+</footer>
+
+<div class="modal" id="gateModal"><div class="dialog"><h2>Area Pengelola</h2><p>Masukkan kode akses untuk membuka editor halaman Tentang Kami.</p><div class="field"><label for="gatePassword">Kode akses</label><input id="gatePassword" type="password" autocomplete="current-password" placeholder="Masukkan kode akses"></div><div class="btnrow"><button class="btn" id="gateSubmit">Buka Editor</button><button class="btn secondary" id="gateCancel">Batal</button></div><p id="gateError" style="color:#bd2828"></p></div></div>
+<div class="editor" id="editor"><div class="editor-head"><div><strong><i class="fa-solid fa-sliders"></i> EDITOR TENTANG KAMI · KARYASULA</strong><span class="status" id="topSaveStatus" style="color:#cbd5e1;margin-left:12px"></span></div><div class="btnrow"><button class="btn secondary" id="previewBtn">Lihat Halaman</button><button class="btn" id="saveBtn">Simpan Perubahan</button><button class="btn danger" id="closeEditor">Tutup Editor</button></div></div><div class="editor-body"><div class="editor-note"><b>Catatan keamanan:</b> Open Gate 7 adalah gerbang antarmuka, bukan autentikasi yang aman. Untuk menyimpan perubahan, editor juga memerlukan sesi Supabase Auth dan kebijakan RLS. Buat akun pengelola Supabase lalu masuk di bagian autentikasi berikut. Jangan aktifkan izin tulis publik.</div>
+<div class="panel"><h3><i class="fa-solid fa-lock"></i> Autentikasi Pengelola Supabase</h3><div class="editor-grid"><div class="field"><label>Email pengelola</label><input id="authEmail" type="email" placeholder="email-admin@domain.com"></div><div class="field"><label>Password akun Supabase</label><input id="authPassword" type="password" placeholder="Password akun Supabase"></div></div><div class="btnrow"><button class="btn" id="loginBtn">Masuk untuk Mengedit</button><button class="btn secondary" id="logoutBtn">Keluar</button><span class="status" id="authStatus">Belum masuk</span></div></div>
+<div class="editor-grid">
+<div class="panel"><h3>Hero / Bagian Pembuka</h3><div class="field"><label>Label kecil (Indonesia)</label><input data-field="eyebrow"></div><div class="field"><label>Label kecil (English)</label><input data-field="eyebrow_en" placeholder="ABOUT US"></div><div class="field"><label>Judul utama (Indonesia)</label><textarea data-field="heroTitle"></textarea></div><div class="field"><label>Judul utama (English)</label><textarea data-field="heroTitle_en" placeholder="Building Industrial Solutions with Precision and Integrity."></textarea></div><div class="field"><label>Deskripsi pembuka (Indonesia)</label><textarea data-field="heroIntro"></textarea></div><div class="field"><label>Deskripsi pembuka (English)</label><textarea data-field="heroIntro_en"></textarea></div><div class="field"><label>Background hero (gambar)</label><div class="uploadline"><input type="file" accept="image/*" id="heroBgFile"><button class="btn secondary" data-upload="heroBgFile" data-target="heroBg">Upload</button></div><input data-field="heroBg" placeholder="URL background"></div></div>
+<div class="panel"><h3>Profil Perusahaan</h3><div class="field"><label>Label bagian (Indonesia)</label><input data-field="introKicker"></div><div class="field"><label>Label bagian (English)</label><input data-field="introKicker_en" placeholder="COMPANY PROFILE"></div><div class="field"><label>Judul profil (Indonesia)</label><textarea data-field="introTitle"></textarea></div><div class="field"><label>Judul profil (English)</label><textarea data-field="introTitle_en"></textarea></div><div class="field"><label>Ringkasan (Indonesia)</label><textarea data-field="introLead"></textarea></div><div class="field"><label>Ringkasan (English)</label><textarea data-field="introLead_en"></textarea></div><div class="field"><label>Deskripsi (Indonesia)</label><textarea data-field="introBody"></textarea></div><div class="field"><label>Deskripsi (English)</label><textarea data-field="introBody_en"></textarea></div><div class="field"><label>Foto profil</label><div class="uploadline"><input type="file" accept="image/*" id="introImageFile"><button class="btn secondary" data-upload="introImageFile" data-target="introImageUrl">Upload</button></div><input data-field="introImageUrl" placeholder="URL gambar"></div></div>
+<div class="panel"><h3>Nilai Perusahaan</h3><div class="field"><label>Label (Indonesia)</label><input data-field="valuesKicker"></div><div class="field"><label>Label (English)</label><input data-field="valuesKicker_en" placeholder="OUR VALUES"></div><div class="field"><label>Judul (Indonesia)</label><input data-field="valuesTitle"></div><div class="field"><label>Judul (English)</label><input data-field="valuesTitle_en"></div><div class="field"><label>Pengantar (Indonesia)</label><textarea data-field="valuesIntro"></textarea></div><div class="field"><label>Pengantar (English)</label><textarea data-field="valuesIntro_en"></textarea></div><div id="valueEditors"></div><button class="btn secondary" id="addValue">+ Tambah Nilai</button></div>
+<div class="panel"><h3>Visi &amp; Misi</h3><div class="field"><label>Label (Indonesia)</label><input data-field="visionKicker"></div><div class="field"><label>Label (English)</label><input data-field="visionKicker_en" placeholder="VISION & MISSION"></div><div class="field"><label>Judul visi (Indonesia)</label><textarea data-field="visionTitle"></textarea></div><div class="field"><label>Judul visi (English)</label><textarea data-field="visionTitle_en"></textarea></div><div class="field"><label>Deskripsi visi (Indonesia)</label><textarea data-field="visionBody"></textarea></div><div class="field"><label>Deskripsi visi (English)</label><textarea data-field="visionBody_en"></textarea></div><div class="field"><label>Judul misi (Indonesia)</label><input data-field="missionTitle"></div><div class="field"><label>Judul misi (English)</label><input data-field="missionTitle_en" placeholder="Our Mission"></div><div class="field"><label>Deskripsi misi (Indonesia)</label><textarea data-field="missionBody"></textarea></div><div class="field"><label>Deskripsi misi (English)</label><textarea data-field="missionBody_en"></textarea></div><div class="field"><label>Foto visi/misi</label><div class="uploadline"><input type="file" accept="image/*" id="visionImageFile"><button class="btn secondary" data-upload="visionImageFile" data-target="visionImageUrl">Upload</button></div><input data-field="visionImageUrl" placeholder="URL gambar"></div></div>
+<div class="panel full"><h3>Galeri Foto</h3><div class="field"><label>Judul galeri (Indonesia)</label><input data-field="galleryTitle"></div><div class="field"><label>Judul galeri (English)</label><input data-field="galleryTitle_en"></div><div class="field"><label>Pengantar galeri (Indonesia)</label><textarea data-field="galleryIntro"></textarea></div><div class="field"><label>Pengantar galeri (English)</label><textarea data-field="galleryIntro_en"></textarea></div><div id="galleryEditors"></div><button class="btn secondary" id="addGallery">+ Tambah Foto Galeri</button></div>
+<div class="panel full"><h3>Ajakan &amp; Layout</h3><div class="editor-grid"><div class="field"><label>Judul bagian penutup (Indonesia)</label><input data-field="closingTitle"></div><div class="field"><label>Judul bagian penutup (English)</label><input data-field="closingTitle_en"></div><div class="field"><label>Deskripsi penutup (Indonesia)</label><textarea data-field="closingBody"></textarea></div><div class="field"><label>Deskripsi penutup (English)</label><textarea data-field="closingBody_en"></textarea></div><div class="field"><label>Gaya layout</label><select data-field="layout"><option value="editorial">Editorial elegan</option><option value="compact">Ringkas profesional</option></select></div></div></div>
+</div><p class="status" id="saveStatus"></p></div></div>
+<script>
+const SUPABASE_URL='https://kqdmbivizhkqoskwdmbz.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxZG1iaXZpemhrcW9za3dkbWJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1MzUyNTgsImV4cCI6MjEwODExMTI1OH0.yvwvmXDK5HmUu3dxOCc-a6WULNZTe6JJIwS5pXUp0CQ';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const CLOUDINARY_CLOUD_NAME='mzqiclga';
+const CLOUDINARY_UPLOAD_PRESET='karyasula-about';
+const GATE7_CODE='karyasula123';
+const DEFAULTS={
+  eyebrow:'MENGENAL KAMI LEBIH DEKAT',eyebrow_en:'GETTING TO KNOW US CLOSER',
+  heroTitle:'Membangun Solusi Industri dengan Presisi dan Integritas.',heroTitle_en:'Building Industrial Solutions with Precision and Integrity.',
+  heroIntro:'Kami menghadirkan solusi manufaktur, rekayasa, dan fabrikasi baja yang mengutamakan kualitas, ketepatan, serta kemitraan jangka panjang.',heroIntro_en:'We deliver manufacturing, engineering, and steel fabrication solutions prioritizing quality, accuracy, and long-term partnerships.',
+  heroBg:'',
+  introKicker:'PROFIL PERUSAHAAN',introKicker_en:'COMPANY PROFILE',
+  introTitle:'Mitra manufaktur yang memahami kebutuhan industri.',introTitle_en:'A manufacturing partner that understands industrial needs.',
+  introLead:'CV Karyasula Indonesia Steel hadir untuk mendukung kebutuhan industri melalui pengerjaan yang terencana, presisi, dan berorientasi pada hasil.',introLead_en:'CV Karyasula Indonesia Steel is dedicated to supporting industrial needs through planned, precise, and results-oriented workmanship.',
+  introBody:'Dengan semangat inovasi dan komitmen terhadap mutu, kami membangun hubungan kerja yang profesional serta memberikan perhatian pada setiap detail pekerjaan.',introBody_en:'With a spirit of innovation and commitment to quality, we build professional working relationships and pay close attention to every detail of our work.',
+  introImageUrl:'https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1200&q=85',
+  valuesKicker:'NILAI KAMI',valuesKicker_en:'OUR VALUES',
+  valuesTitle:'Prinsip yang menjadi dasar setiap pekerjaan.',valuesTitle_en:'Principles that form the foundation of every project.',
+  valuesIntro:'Kami percaya hasil terbaik lahir dari standar kerja yang jelas, komunikasi terbuka, dan tanggung jawab.',valuesIntro_en:'We believe the best results stem from clear work standards, open communication, and accountability.',
+  values:[
+    {icon:'fa-gears',title:'Presisi & Kualitas',title_en:'Precision & Quality',body:'Setiap pekerjaan dijalankan dengan perhatian pada detail dan standar mutu.',body_en:'Every project is executed with close attention to detail and quality standards.'},
+    {icon:'fa-handshake',title:'Kemitraan',title_en:'Partnership',body:'Kami membangun kolaborasi yang terbuka, profesional, dan berorientasi jangka panjang.',body_en:'We foster open, professional, and long-term oriented collaborations.'},
+    {icon:'fa-lightbulb',title:'Inovasi',title_en:'Innovation',body:'Kami terus mencari cara kerja yang efektif untuk menjawab kebutuhan industri.',body_en:'We continuously seek effective working methods to meet evolving industrial needs.'}
+  ],
+  visionKicker:'ARAH DAN TUJUAN',visionKicker_en:'DIRECTION & PURPOSE',
+  visionTitle:'Bertumbuh bersama industri Indonesia.',visionTitle_en:'Growing together with Indonesian industry.',
+  visionBody:'Kami ingin menjadi mitra yang dapat diandalkan dalam mendukung kemajuan industri melalui solusi rekayasa dan manufaktur yang relevan.',visionBody_en:'We aim to be a reliable partner in advancing industry through relevant engineering and manufacturing solutions.',
+  missionTitle:'Misi Kami',missionTitle_en:'Our Mission',
+  missionBody:'Mengutamakan kualitas dan keselamatan kerja, mengembangkan proses yang efisien, serta membangun kemitraan yang saling menguatkan.',missionBody_en:'Prioritizing quality and workplace safety, developing efficient processes, and building mutually strengthening partnerships.',
+  visionImageUrl:'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85',
+  galleryKicker:'GALERI',galleryKicker_en:'GALLERY',
+  galleryTitle:'Sekilas aktivitas dan kapabilitas kami.',galleryTitle_en:'A glimpse into our activities and capabilities.',
+  galleryIntro:'Dokumentasi pilihan yang menggambarkan semangat kerja dan perhatian kami terhadap detail.',galleryIntro_en:'Selected documentation reflecting our work ethic and attention to detail.',
+  gallery:[
+    {url:'https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=900&q=80',alt:'Proses manufaktur'},
+    {url:'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80',alt:'Teknologi industri'},
+    {url:'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=80',alt:'Pekerjaan teknis'}
+  ],
+  closingTitle:'Mari wujudkan kebutuhan industri Anda.',closingTitle_en:"Let's realize your industrial needs.",
+  closingBody:'Ceritakan kebutuhan proyek Anda. Tim kami siap membantu mendiskusikan solusi yang tepat.',closingBody_en:'Tell us about your project requirements. Our team is ready to help discuss the right solution.',
+  layout:'editorial'
+};
+let pageData=structuredClone(DEFAULTS);let editorAuthenticated=false;
+let savedCloudinaryIds=new Set();
+const $=id=>document.getElementById(id);
+
+// --- INTEGRASI PENGATURAN TAMPILAN PERANGKAT (SAMA DENGAN INDEX.HTML) ---
+const viewportMeta=$('viewportMeta');
+const txtStatusMode=$('txtStatusMode');
+const settingsTrigger=$('settingsTrigger');
+const deviceMenu=$('deviceMenu');
+function kslLanguage(){return localStorage.getItem('ksl_language')==='en'?'en':'id';}
+function applyViewMode(){
+  const mode=localStorage.getItem('ksl_view_mode')||'auto';
+  document.body.classList.remove('preview-mobile','preview-tablet','preview-desktop');
+  if(mode==='mobile'){
+    document.body.classList.add('preview-mobile');
+    viewportMeta.setAttribute('content','width=390, initial-scale=1.0');
+    txtStatusMode.textContent=kslLanguage()==='en'?'Mobile preview':'Pratinjau HP';
+  }else if(mode==='tablet'){
+    document.body.classList.add('preview-tablet');
+    viewportMeta.setAttribute('content','width=820, initial-scale=1.0');
+    txtStatusMode.textContent=kslLanguage()==='en'?'Tablet preview':'Pratinjau Tablet';
+  }else if(mode==='desktop'){
+    document.body.classList.add('preview-desktop');
+    viewportMeta.setAttribute('content','width=1200, initial-scale=1.0');
+    txtStatusMode.textContent=kslLanguage()==='en'?'Desktop preview':'Pratinjau Desktop';
+  }else{
+    viewportMeta.setAttribute('content','width=device-width, initial-scale=1.0');
+    txtStatusMode.textContent=kslLanguage()==='en'?'Following device':'Mengikuti perangkat';
+  }
+  document.querySelectorAll('.device-option').forEach(opt=>opt.classList.toggle('selected',opt.dataset.view===mode));
+}
+settingsTrigger.addEventListener('click',()=>{
+  const isOpen=deviceMenu.classList.toggle('open');
+  settingsTrigger.setAttribute('aria-expanded',String(isOpen));
+});
+document.querySelectorAll('.device-option').forEach(opt=>opt.addEventListener('click',()=>{
+  localStorage.setItem('ksl_view_mode',opt.dataset.view);
+  applyViewMode();
+  deviceMenu.classList.remove('open');
+  settingsTrigger.setAttribute('aria-expanded','false');
+}));
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.device-settings')){
+    deviceMenu.classList.remove('open');
+    settingsTrigger.setAttribute('aria-expanded','false');
+  }
+});
+
+// --- TOGGLE MENU MOBILE & PELAYANAN ADM (SAMA DENGAN INDEX.HTML) ---
+const menuToggle=$('menuToggle');
+const navLinks=$('navLinks');
+const toggleIcon=menuToggle.querySelector('i');
+menuToggle.addEventListener('click',()=>{
+  navLinks.classList.toggle('active');
+  if(navLinks.classList.contains('active')){toggleIcon.classList.remove('fa-bars');toggleIcon.classList.add('fa-xmark');}
+  else{toggleIcon.classList.remove('fa-xmark');toggleIcon.classList.add('fa-bars');}
+});
+document.querySelectorAll('.nav-links a').forEach(link=>link.addEventListener('click',()=>{
+  navLinks.classList.remove('active');
+  toggleIcon.classList.remove('fa-xmark');
+  toggleIcon.classList.add('fa-bars');
+}));
+function aksesPelayananADM(e){
+  e.preventDefault();
+  if(prompt("Masukkan Sandi Verifikasi Pelayanan ADM:")==="karyasula123")window.location.href="kasir.html";
+  else alert("❌ Sandi Salah!");
+}
+
+// --- INTEGRASI BAHASA DENGAN INDEX.HTML (localStorage 'ksl_language') ---
+const KSL_NAV_TEXT={
+  id:{nav_home:"Beranda",nav_services:"Layanan",nav_about:"Tentang Kami",nav_contact:"Kontak",nav_admin:"Pelayanan ADM",nav_view:" Tampilan",view_auto:" Otomatis",view_mobile:" HP",view_tablet:" Tablet",view_desktop:" Desktop",nav_quote:"Minta Penawaran",heroBtnServices:"Jelajahi Layanan",heroBtnDiscuss:"Diskusikan Kebutuhan Anda",closingBtnText:"Hubungi Tim Kami",footer_contact_title:"Informasi Kontak",footer_description:"Menyediakan layanan pengerjaan manufaktur baja, permesinan presisi tinggi, dan pengerjaan kustomisasi skala industri berat nasional.",rights:"© 2026 CV Karyasula Indonesia Steel. All Rights Reserved."},
+  en:{nav_home:"Home",nav_services:"Services",nav_about:"About Us",nav_contact:"Contact",nav_admin:"Admin Services",nav_view:" Display",view_auto:" Automatic",view_mobile:" Mobile",view_tablet:" Tablet",view_desktop:" Desktop",nav_quote:"Request a Quote",heroBtnServices:"Explore Services",heroBtnDiscuss:"Discuss Your Needs",closingBtnText:"Contact Our Team",footer_contact_title:"Contact Information",footer_description:"Providing steel manufacturing, high-precision machining, and customized heavy-industry fabrication services.",rights:"© 2026 CV Karyasula Indonesia Steel. All Rights Reserved."}
+};
+function applyKslLanguage(lang){
+  lang=lang==='en'?'en':'id';
+  localStorage.setItem('ksl_language',lang);
+  document.documentElement.lang=lang;
+  const dict=KSL_NAV_TEXT[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{if(dict[el.dataset.i18n]!==undefined)el.textContent=dict[el.dataset.i18n];});
+  if($('languageSelect'))$('languageSelect').value=lang;
+  if($('heroBtnServices'))$('heroBtnServices').textContent=dict.heroBtnServices;
+  if($('heroBtnDiscuss'))$('heroBtnDiscuss').textContent=dict.heroBtnDiscuss;
+  if($('closingBtnText'))$('closingBtnText').textContent=dict.closingBtnText;
+  if($('footerCopyright'))$('footerCopyright').textContent=dict.rights;
+  applyViewMode();
+  renderPublic(pageData);
+}
+$('languageSelect')?.addEventListener('change',e=>applyKslLanguage(e.target.value));
+window.addEventListener('storage',e=>{if(e.key==='ksl_language'||e.key==='ksl_view_mode')applyKslLanguage(kslLanguage());});
+
+// Ekstrak public_id dari URL Cloudinary milik cloud ini
+function extractCloudinaryPublicId(url){
+  if(!url||typeof url!=='string')return null;
+  const prefix=`https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/upload/`;
+  if(!url.startsWith(prefix))return null;
+  let rest=url.slice(prefix.length).split('?')[0];
+  rest=rest.replace(/^v\d+\//,'');
+  return rest.replace(/\.[^/.]+$/,'');
+}
+function collectAllCloudinaryIds(d){
+  const ids=new Set();
+  if(!d)return ids;
+  [d.heroBg,d.introImageUrl,d.visionImageUrl,...(d.gallery||[]).map(g=>g?.url)].forEach(u=>{
+    const id=extractCloudinaryPublicId(u);
+    if(id)ids.add(id);
+  });
+  return ids;
+}
+async function deleteCloudinaryImage(publicId){
+  try{
+    await sb.functions.invoke('delete-cloudinary-image',{body:{public_id:publicId}});
+  }catch(e){
+    console.warn('Gagal menghapus gambar lama di Cloudinary:',publicId,e);
+  }
+}
+
+function safeText(id,val){const el=$(id);if(el&&val!==undefined&&val!==null)el.textContent=val}
+function pickLangVal(obj,key,lang){
+  if(lang==='en'){
+    const enVal=obj[key+'_en'];
+    if(enVal!==undefined&&enVal!==null&&String(enVal).trim()!=='')return enVal;
+    if(DEFAULTS[key+'_en'])return DEFAULTS[key+'_en'];
+  }
+  return obj[key]??DEFAULTS[key]??'';
+}
+function renderPublic(d){
+  const lang=kslLanguage();
+  pageData={...structuredClone(DEFAULTS),...(d||{})};
+  pageData.values=Array.isArray(pageData.values)?pageData.values:structuredClone(DEFAULTS.values);
+  pageData.gallery=Array.isArray(pageData.gallery)?pageData.gallery:structuredClone(DEFAULTS.gallery);
+  const fields=['eyebrow','heroTitle','heroIntro','introKicker','introTitle','introLead','introBody','valuesKicker','valuesTitle','valuesIntro','visionKicker','visionTitle','visionBody','missionTitle','missionBody','galleryKicker','galleryTitle','galleryIntro','closingTitle','closingBody'];
+  fields.forEach(k=>safeText(k,pickLangVal(pageData,k,lang)));
+  if(pageData.heroBg){
+    $('hero').style.backgroundImage=`linear-gradient(95deg,rgba(15,20,32,.92) 0%,rgba(15,20,32,.66) 56%,rgba(15,20,32,.22) 100%),url("${encodeURI(pageData.heroBg)}")`;
+  }else{
+    $('hero').style.backgroundImage='linear-gradient(90deg,#171b26,#171b26)';
+  }
+  $('introImage').src=pageData.introImageUrl||DEFAULTS.introImageUrl;
+  $('visionImage').src=pageData.visionImageUrl||DEFAULTS.visionImageUrl;
+  $('valuesGrid').innerHTML=pageData.values.map((v,idx)=>{
+    const defItem=DEFAULTS.values[idx]||{};
+    const title=(lang==='en'?(v.title_en||defItem.title_en||v.title):v.title)||'';
+    const body=(lang==='en'?(v.body_en||defItem.body_en||v.body):v.body)||'';
+    return `<article class="value-card"><div class="ico"><i class="fa-solid ${escapeHtml(v.icon||'fa-star')}"></i></div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></article>`;
+  }).join('');
+  $('galleryGrid').innerHTML=pageData.gallery.filter(x=>x.url).map(x=>`<img src="${escapeAttr(x.url)}" alt="${escapeAttr(x.alt||'Galeri Karyasula')}" loading="lazy">`).join('');
+  document.body.classList.toggle('compact-layout',pageData.layout==='compact');
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escapeAttr(s){return escapeHtml(s)}
+
+async function loadPage(){
+  try{
+    const [{data,error},{data:heroCfg}]=await Promise.all([
+      sb.from('halaman_tentang_kami').select('content').eq('id',1).maybeSingle(),
+      sb.from('konfigurasi_hero').select('kontak_alamat,kontak_email,kontak_telp').eq('id',1).maybeSingle()
+    ]);
+    if(heroCfg){
+      if(heroCfg.kontak_alamat)$('txt_alamat').innerText=heroCfg.kontak_alamat;
+      if(heroCfg.kontak_email)$('txt_email').innerText=heroCfg.kontak_email;
+      if(heroCfg.kontak_telp)$('txt_telp').innerText=heroCfg.kontak_telp;
+    }
+    if(error)throw error;
+    if(data?.content){
+      renderPublic(data.content);
+      savedCloudinaryIds=collectAllCloudinaryIds(data.content);
+    }else{
+      renderPublic(DEFAULTS);
+    }
+  }catch(e){
+    console.warn('Konten Tentang Kami menggunakan konten awal:',e.message);
+    renderPublic(DEFAULTS);
+  }
+}
+
+$('openGate7').addEventListener('click',()=>{$('gateError').textContent='';$('gatePassword').value='';$('gateModal').classList.add('show');setTimeout(()=>$('gatePassword').focus(),50)});
+$('gateCancel').onclick=()=>$('gateModal').classList.remove('show');
+$('gateSubmit').onclick=()=>{if($('gatePassword').value===GATE7_CODE){$('gateModal').classList.remove('show');$('editor').classList.add('show');populateEditor();checkSession()}else $('gateError').textContent='Kode akses tidak sesuai.'};
+$('gatePassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('gateSubmit').click()});
+$('closeEditor').onclick=()=>$('editor').classList.remove('show');
+$('previewBtn').onclick=()=>$('editor').classList.remove('show');
+function syncEditorInputsToData(){
+  document.querySelectorAll('[data-field]').forEach(el=>pageData[el.dataset.field]=el.value);
+  document.querySelectorAll('[data-value]').forEach(el=>{
+    const idx=+el.dataset.value;
+    if(pageData.values[idx])pageData.values[idx][el.dataset.key]=el.value;
+  });
+  document.querySelectorAll('[data-gallery]').forEach(el=>{
+    const idx=+el.dataset.gallery;
+    if(pageData.gallery[idx])pageData.gallery[idx][el.dataset.key]=el.value;
+  });
+}
+function populateEditor(){
+  pageData.values=Array.isArray(pageData.values)?pageData.values:[];
+  pageData.gallery=Array.isArray(pageData.gallery)?pageData.gallery:[];
+  document.querySelectorAll('[data-field]').forEach(el=>{const k=el.dataset.field;el.value=pageData[k]??''});
+  renderValueEditors();
+  renderGalleryEditors();
+}
+function renderValueEditors(){
+  $('valueEditors').innerHTML=pageData.values.map((v,i)=>`<div class="section-edit"><div class="section-edit-head"><b>Nilai ${i+1}</b><button class="btn danger" type="button" data-del-value="${i}">Hapus</button></div><div class="field"><label>Ikon Font Awesome (contoh: fa-gears)</label><input data-value="${i}" data-key="icon" value="${escapeAttr(v.icon||'')}"></div><div class="field"><label>Judul (Indonesia)</label><input data-value="${i}" data-key="title" value="${escapeAttr(v.title||'')}"></div><div class="field"><label>Judul (English)</label><input data-value="${i}" data-key="title_en" value="${escapeAttr(v.title_en||'')}"></div><div class="field"><label>Deskripsi (Indonesia)</label><textarea data-value="${i}" data-key="body">${escapeHtml(v.body||'')}</textarea></div><div class="field"><label>Deskripsi (English)</label><textarea data-value="${i}" data-key="body_en">${escapeHtml(v.body_en||'')}</textarea></div></div>`).join('');
+  document.querySelectorAll('[data-del-value]').forEach(b=>b.onclick=()=>{syncEditorInputsToData();pageData.values.splice(+b.dataset.delValue,1);renderValueEditors()});
+}
+function renderGalleryEditors(){
+  $('galleryEditors').innerHTML=pageData.gallery.map((g,i)=>`<div class="section-edit"><div class="section-edit-head"><b>Foto ${i+1}</b><button class="btn danger" type="button" data-del-gallery="${i}">Hapus</button></div><div class="field"><label>URL gambar</label><input data-gallery="${i}" data-key="url" value="${escapeAttr(g.url||'')}"></div><div class="uploadline"><input type="file" accept="image/*" id="galleryFile${i}"><button class="btn secondary" data-gallery-upload="${i}" type="button">Upload Foto</button></div><div class="field"><label>Keterangan foto</label><input data-gallery="${i}" data-key="alt" value="${escapeAttr(g.alt||'')}"></div></div>`).join('');
+  document.querySelectorAll('[data-del-gallery]').forEach(b=>b.onclick=()=>{syncEditorInputsToData();pageData.gallery.splice(+b.dataset.delGallery,1);renderGalleryEditors()});
+  document.querySelectorAll('[data-gallery-upload]').forEach(b=>b.onclick=()=>uploadToCloudinary($(`galleryFile${b.dataset.galleryUpload}`),b,url=>{syncEditorInputsToData();pageData.gallery[+b.dataset.galleryUpload].url=url;renderGalleryEditors()}));
+}
+$('addValue').onclick=()=>{syncEditorInputsToData();pageData.values.push({icon:'fa-star',title:'Nilai Baru',title_en:'New Value',body:'Tuliskan penjelasan nilai perusahaan.',body_en:'Write a description of the company value.'});renderValueEditors()};
+$('addGallery').onclick=()=>{syncEditorInputsToData();pageData.gallery.push({url:'',alt:'Foto kegiatan'});renderGalleryEditors()};
+async function checkSession(){const {data}=await sb.auth.getSession();editorAuthenticated=!!data.session;$('authStatus').textContent=editorAuthenticated?'Sudah masuk sebagai '+(data.session.user.email||'pengelola'):'Belum masuk';$('loginBtn').disabled=editorAuthenticated}
+$('loginBtn').onclick=async()=>{const btn=$('loginBtn');btn.disabled=true;$('authStatus').textContent='Memproses login...';const {data,error}=await sb.auth.signInWithPassword({email:$('authEmail').value.trim(),password:$('authPassword').value});if(error){$('authStatus').textContent='Gagal masuk: '+error.message;btn.disabled=false;return}editorAuthenticated=!!data.session;$('authStatus').textContent='Berhasil masuk sebagai '+data.session.user.email};
+$('logoutBtn').onclick=async()=>{await sb.auth.signOut();editorAuthenticated=false;$('authStatus').textContent='Sudah keluar';$('loginBtn').disabled=false};
+async function uploadToCloudinary(fileInput,btn,onDone){
+  const file=fileInput?.files?.[0];
+  if(!file)return alert('Pilih gambar terlebih dahulu.');
+  if(CLOUDINARY_CLOUD_NAME.startsWith('GANTI_')||CLOUDINARY_UPLOAD_PRESET.startsWith('GANTI_'))return alert('Atur CLOUDINARY_CLOUD_NAME dan CLOUDINARY_UPLOAD_PRESET di bagian JavaScript terlebih dahulu.');
+  const origText=btn?btn.textContent:'Upload';
+  if(btn){btn.disabled=true;btn.textContent='Mengunggah...';}
+  const fd=new FormData();fd.append('file',file);fd.append('upload_preset',CLOUDINARY_UPLOAD_PRESET);
+  try{
+    const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{method:'POST',body:fd});
+    const j=await r.json();
+    if(!r.ok)throw new Error(j.error?.message||'Upload gagal');
+    onDone(j.secure_url);
+    alert('Gambar berhasil diunggah ke Cloudinary.');
+  }catch(e){
+    alert('Upload gagal: '+e.message);
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent=origText;}
+  }
+}
+document.querySelectorAll('[data-upload]').forEach(b=>b.onclick=()=>uploadToCloudinary($(b.dataset.upload),b,url=>{const target=b.dataset.target;document.querySelector(`[data-field="${target}"]`).value=url;pageData[target]=url}));
+function setSaveStatus(msg,type){
+  const el=$('saveStatus'),topEl=$('topSaveStatus');
+  if(el){el.textContent=msg;el.className='status'+(type?' '+type:'');}
+  if(topEl){topEl.textContent=msg;topEl.style.color=type==='ok'?'#86efac':type==='err'?'#fca5a5':'#cbd5e1';}
+}
+$('saveBtn').onclick=async()=>{
+  const btn=$('saveBtn');
+  const origText=btn.textContent;
+  btn.disabled=true;
+  btn.textContent='Menyimpan...';
+  setSaveStatus('Sedang menyimpan perubahan...','');
+  try{
+    const {data:sessionData}=await sb.auth.getSession();
+    if(!sessionData.session){
+      const msg='Belum terautentikasi. Masuk dengan akun Supabase pengelola terlebih dahulu.';
+      setSaveStatus(msg,'err');
+      alert(msg);
+      return;
+    }
+    syncEditorInputsToData();
+    const {error}=await sb.from('halaman_tentang_kami').upsert({id:1,content:pageData,updated_at:new Date().toISOString()},{onConflict:'id'});
+    if(error)throw error;
+
+    const currentIds=collectAllCloudinaryIds(pageData);
+    const removedIds=[...savedCloudinaryIds].filter(id=>!currentIds.has(id));
+    if(removedIds.length>0){
+      setSaveStatus('Menghapus '+removedIds.length+' gambar lama dari Cloudinary...','');
+      await Promise.all(removedIds.map(id=>deleteCloudinaryImage(id)));
+    }
+    savedCloudinaryIds=currentIds;
+
+    renderPublic(pageData);
+    const okMsg='Perubahan berhasil disimpan ke Supabase'+(removedIds.length>0?` (${removedIds.length} gambar lama dihapus dari Cloudinary).`:'.');
+    setSaveStatus(okMsg,'ok');
+    alert(okMsg);
+  }catch(e){
+    const errMsg='Gagal menyimpan: '+e.message+' · Pastikan SQL dan kebijakan RLS sudah diterapkan.';
+    setSaveStatus(errMsg,'err');
+    alert(errMsg);
+  }finally{
+    btn.disabled=false;
+    btn.textContent=origText;
+  }
+};
+sb.auth.onAuthStateChange((_event,session)=>{editorAuthenticated=!!session;if($('authStatus'))$('authStatus').textContent=session?'Sudah masuk sebagai '+session.user.email:'Belum masuk';if($('loginBtn'))$('loginBtn').disabled=editorAuthenticated});
+
+applyKslLanguage(kslLanguage());
+loadPage();
+</script>
+</body></html>
