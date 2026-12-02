@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" id="viewportMeta">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Hubungi CV Karyasula Indonesia Steel. Konsultasi manufaktur baja, permesinan presisi, dan kebutuhan industri.">
+<title>Kontak | CV Karyasula Indonesia Steel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --red:#e50914;
+  --red2:#b80710;
+  --ink:#171b26;
+  --muted:#647084;
+  --paper:#f7f8fb;
+  --white:#fff;
+  --line:#e8ebf0;
+  --shadow:0 18px 55px rgba(19,31,51,.10);
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:105px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  font-size:14px;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+.container{width:min(1160px,88%);margin:auto}
+
+/* NAVBAR SAMA PERSIS DENGAN INDEX & TENTANG KAMI */
+.navbar{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);position:fixed;top:0;left:0;width:100%;min-height:94px;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;border-bottom:1px solid rgba(226,232,240,.8);box-shadow:0 8px 30px rgba(19,25,38,.06);z-index:1000;box-sizing:border-box}
+.navbar *,.navbar *::before,.navbar *::after{box-sizing:border-box}
+.logo-area{display:flex;align-items:center;gap:14px;text-decoration:none;max-width:75%;min-width:0;flex:0 1 auto}
+.logo-area img{height:48px;width:auto;flex-shrink:0}
+.logo-text{min-width:0}
+.logo-text .title{font-weight:800;font-size:clamp(13px,1.15vw,19px);letter-spacing:-.35px;color:#171b26;display:block;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-text .subtitle{font-weight:600;font-size:10px;color:#727989;text-transform:uppercase;letter-spacing:1px;display:block}
+.menu-toggle{display:none;background:none;border:none;font-size:22px;color:#171b26;cursor:pointer;padding:5px}
+.nav-links{display:flex;gap:clamp(14px,2.1vw,32px);align-items:center;list-style:none;margin:0;padding:0}
+.nav-links a{position:relative;text-decoration:none;color:#1E293B;font-weight:700;font-size:13px;letter-spacing:.15px;text-transform:uppercase;transition:color .25s ease,transform .25s ease}
+.nav-links a:not(.btn-cta)::after{content:"";position:absolute;left:0;right:100%;bottom:-10px;height:3px;border-radius:5px;background:var(--red);transition:right .25s ease}
+.nav-links a:not(.btn-cta):hover::after,.nav-links a.active:not(.btn-cta)::after{right:0}
+.nav-links a:hover,.nav-links a.active{color:var(--red);transform:translateY(-1px)}
+.nav-links .btn-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 23px;border-radius:9px;background:linear-gradient(135deg,#f01420,#c90814);color:white !important;font-weight:700 !important;box-shadow:0 8px 20px rgba(229,9,20,.18);text-align:center;transition:all .2s}
+.nav-links .btn-cta:hover{background:linear-gradient(135deg,#c90814,#a80710);transform:translateY(-2px)}
+.nav-links .btn-cta i{font-size:15px}
+.language-switch{display:flex;align-items:center;gap:7px}
+.language-switch select{border:1px solid #e6e8ed;border-radius:9px;background:#fff;color:#293244;padding:11px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.device-settings{position:relative}
+.settings-trigger{display:inline-flex;align-items:center;gap:8px;border:1px solid #e6e8ed;border-radius:9px;background:#fff;color:#293244;padding:11px 13px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:.2s ease}
+.settings-trigger:hover,.settings-trigger[aria-expanded="true"]{border-color:#e50914;color:#c90814;background:#fff7f8}
+.settings-trigger i{font-size:15px}
+.device-menu{display:none;position:absolute;top:calc(100% + 12px);right:0;width:205px;padding:9px;background:#fff;border:1px solid #eceef2;border-radius:13px;box-shadow:0 16px 40px rgba(18,25,40,.16);z-index:1200}
+.device-menu.open{display:block;animation:deviceMenuIn .16s ease-out}
+@keyframes deviceMenuIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.device-option{display:flex;align-items:center;gap:11px;width:100%;padding:10px 11px;border:0;border-radius:8px;background:transparent;color:#394253;text-align:left;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.device-option i{width:17px;color:#d20c1b;text-align:center}
+.device-option:hover,.device-option.selected{background:#fff0f1;color:#bd0712}
+.device-status{display:block;margin:7px 5px 2px;padding:9px 6px 2px;border-top:1px solid #edf0f4;color:#8a91a0;font-size:10px}
+
+@media (min-width:1101px){
+  .navbar{flex-wrap:nowrap;gap:18px;padding-left:3.5%;padding-right:3.5%}
+  .menu-toggle{display:none !important}
+  .nav-links{position:static;display:flex;flex:1 1 auto;justify-content:flex-end;flex-direction:row;flex-wrap:nowrap;gap:clamp(8px,1.05vw,18px);width:auto;max-height:none;overflow:visible;border:0;box-shadow:none;background:transparent;white-space:nowrap}
+  .nav-links li{width:auto;border:0}
+  .nav-links a{width:auto;padding:8px 0;font-size:clamp(10px,.78vw,12px)}
+  .nav-links .btn-cta{width:auto;margin:0;padding:11px 13px}
+  .language-switch{width:auto;flex:0 0 auto}
+  .language-switch select{width:auto;padding:9px 8px;font-size:11px}
+  .device-settings{width:auto;flex:0 0 auto}
+  .settings-trigger{padding:9px 10px;font-size:11px;white-space:nowrap}
+}
+@media (max-width:1100px){
+  .navbar{min-height:76px;padding:10px 5%;gap:12px}
+  .menu-toggle{display:block;flex:0 0 auto;margin-left:auto;font-size:24px}
+  .nav-links{position:absolute;top:100%;left:0;right:0;width:100%;display:none;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0 0 14px;background:rgba(255,255,255,.99);border-bottom:2px solid var(--red);box-shadow:0 16px 25px rgba(20,28,45,.12)}
+  .nav-links.active{display:flex}
+  .nav-links li{display:block;width:100%;flex:0 0 auto;border-top:1px solid #E2E8F0}
+  .nav-links a{display:flex;align-items:center;width:100%;padding:13px 6%;white-space:normal}
+  .nav-links .btn-cta{display:flex;align-items:center;justify-content:center;width:calc(100% - 12%);margin:10px 6%}
+  .language-switch{display:block;width:100%}
+  .language-switch select{display:block;width:100%;padding:13px 6%;border:0;border-radius:0;text-align:left}
+  .device-settings{display:block;width:100%}
+  .settings-trigger{display:flex;width:100%;padding:13px 6%;border:0;border-radius:0;background:#fff;text-align:left}
+  .device-menu{position:static;width:auto;margin:0 6% 12px;box-shadow:none;border-radius:10px}
+  .nav-links a:not(.btn-cta)::after{display:none}
+}
+@media (max-width:480px){
+  .navbar{min-height:70px;padding:9px 4%}
+  .logo-area{max-width:calc(100% - 48px);gap:8px}
+  .logo-area img{height:35px}
+  .logo-text .title{max-width:calc(100vw - 105px);font-size:10px}
+  .logo-text .subtitle{font-size:7px}
+  .menu-toggle{font-size:23px;padding:7px}
+  .nav-links,.nav-links.active{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px)}
+}
+@media(min-width:993px){
+  body.preview-mobile .navbar,body.preview-mobile main,body.preview-mobile .main-footer{max-width:390px;margin-left:auto;margin-right:auto}
+  body.preview-tablet .navbar,body.preview-tablet main,body.preview-tablet .main-footer{max-width:820px;margin-left:auto;margin-right:auto}
+}
+
+#publicPage{padding-top:94px}
+@media(max-width:1100px){#publicPage{padding-top:76px}}
+@media(max-width:480px){#publicPage{padding-top:70px}}
+
+/* HERO SELARAS DENGAN INDEX & TENTANG KAMI */
+.hero{
+  min-height:500px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:
+    linear-gradient(95deg,rgba(15,20,32,.92) 0%,rgba(15,20,32,.68) 56%,rgba(15,20,32,.26) 100%),
+    url('background.jpg') center/cover no-repeat,
+    #171b26;
+  color:white;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  width:14%;
+  height:100%;
+  pointer-events:none;
+  background:linear-gradient(135deg,transparent 0 35%,rgba(229,9,20,.82) 35% 58%,rgba(185,0,12,.62) 58% 72%,transparent 72%);
+  opacity:.85;
+}
+.hero-content{position:relative;z-index:2;padding:92px 0;max-width:780px}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#f01420,#bd0712);
+  box-shadow:0 8px 22px rgba(229,9,20,.22);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#fff;
+  font-weight:800;
+  margin-bottom:20px;
+}
+.hero h1{
+  font:800 clamp(34px,5vw,60px)/1.12 'Segoe UI',system-ui,sans-serif;
+  letter-spacing:-1.2px;
+  color:#fff;
+  margin-bottom:18px;
+}
+.hero h1 span{color:#ff3b45}
+.hero p{font-size:16px;line-height:1.7;color:#e2e8f0;max-width:640px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  border:0;cursor:pointer;
+  background:linear-gradient(135deg,#f01420,#c90814);
+  color:white !important;
+  padding:14px 24px;border-radius:10px;
+  font-weight:700;font-size:13px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 10px 24px rgba(229,9,20,.24);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(229,9,20,.30)}
+.btn-outline{
+  padding:14px 24px;
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:10px;
+  background:rgba(255,255,255,.10);
+  backdrop-filter:blur(6px);
+  color:#fff;
+  font-weight:700;font-size:13px;
+  display:inline-flex;align-items:center;gap:9px;
+  transition:transform .25s ease,background .25s ease;
+}
+.btn-outline:hover{transform:translateY(-2px);background:rgba(255,255,255,.18)}
+.hero-decoration{
+  position:absolute;right:11%;bottom:24px;
+  color:rgba(255,255,255,.07);font-size:160px;pointer-events:none;
+}
+
+/* SECTION */
+.section{padding:82px 0}
+.section.alt{background:var(--white)}
+.section-heading{text-align:center;max-width:730px;margin:0 auto 46px}
+.section-heading .mini{
+  color:var(--red);font-size:11px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.2em;
+}
+.section-heading h2{
+  color:var(--ink);font:800 clamp(26px,3.4vw,40px)/1.18 'Segoe UI',system-ui,sans-serif;
+  letter-spacing:-.7px;margin:12px 0 14px;
+}
+.section-heading p{font-size:14px;color:var(--muted);line-height:1.75}
+.heading-line{width:55px;height:4px;background:var(--red);border-radius:5px;margin:16px auto 0}
+
+/* CONTACT CARDS */
+.contact-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
+}
+.contact-card{
+  background:white;border:1px solid #eceef2;
+  border-bottom:4px solid #eceef2;
+  border-radius:16px;padding:28px 24px;
+  box-shadow:0 8px 28px rgba(20,28,45,.04);
+  transition:all .3s ease;min-width:0;
+}
+.contact-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(20,28,45,.09);border-bottom-color:var(--red)}
+.contact-icon{
+  width:54px;height:54px;border-radius:16px;
+  display:grid;place-items:center;
+  color:var(--red);background:rgba(229,9,20,.08);
+  font-size:21px;margin-bottom:18px;
+}
+.contact-card h3{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:9px}
+.contact-card p{font-size:13px;color:var(--muted);line-height:1.75;overflow-wrap:anywhere}
+.contact-card a.card-link{
+  display:inline-flex;align-items:center;margin-top:15px;
+  font-size:12px;font-weight:700;color:var(--red);gap:6px;
+}
+.contact-card a.card-link:hover{text-decoration:underline}
+
+/* LOCATION */
+.location-layout{
+  display:grid;grid-template-columns:.88fr 1.45fr;
+  gap:26px;align-items:stretch;
+}
+.location-info{
+  background:linear-gradient(135deg,#171b26,#252b3b);color:white;
+  padding:36px;border-radius:var(--radius);
+  position:relative;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.location-info:after{
+  content:"";position:absolute;width:220px;height:220px;
+  right:-100px;bottom:-100px;border:35px solid rgba(255,255,255,.05);
+  border-radius:50%;
+}
+.location-info h3{font-size:24px;font-weight:800;margin-bottom:13px;letter-spacing:-.4px}
+.location-info>p{font-size:13px;line-height:1.8;color:#cbd5e1}
+.location-detail{
+  display:flex;gap:14px;margin-top:24px;position:relative;z-index:1;
+}
+.location-detail i{color:#ff4d57;margin-top:4px;font-size:15px}
+.location-detail strong{display:block;font-size:12px;margin-bottom:4px;color:#fff}
+.location-detail span{font-size:13px;color:#cbd5e1;line-height:1.65}
+.map-card{
+  background:white;padding:12px;border-radius:var(--radius);
+  border:1px solid #eceef2;
+  box-shadow:var(--shadow);min-height:400px;
+}
+.map-card iframe{
+  width:100%;height:100%;min-height:376px;
+  border:0;border-radius:14px;
+}
+
+/* SOCIAL / MARKETPLACE */
+.marketplace-section{
+  background:var(--white);
+  border-bottom:1px solid var(--line);
+}
+.social-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.social-card{
+  background:white;border:1px solid #eceef2;
+  border-bottom:4px solid #eceef2;
+  border-radius:16px;padding:24px 20px;
+  display:flex;align-items:center;gap:15px;
+  box-shadow:0 8px 28px rgba(20,28,45,.04);
+  transition:all .3s ease;
+}
+.social-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(20,28,45,.09);border-bottom-color:var(--red)}
+.social-icon{
+  flex-shrink:0;width:50px;height:50px;
+  display:grid;place-items:center;border-radius:14px;
+  color:white;font-size:22px;
+}
+.shopee{background:#ee4d2d}
+.lazada{background:#1746b3}
+.tiktok{background:#171b26}
+.tokopedia{background:#03ac0e}
+.social-card strong{font-size:15px;color:var(--ink);display:block}
+.social-card small{font-size:12px;color:var(--muted);display:block;margin-top:3px}
+.social-card .arrow{margin-left:auto;color:var(--red);font-size:14px}
+
+/* REVIEW */
+.review-section{
+  background:var(--white);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.review-layout{
+  display:grid;grid-template-columns:.82fr 1.18fr;gap:28px;
+}
+.review-intro{
+  background:linear-gradient(135deg,#f01420,#b80710);
+  color:white;padding:38px;border-radius:var(--radius);
+  position:relative;overflow:hidden;
+  box-shadow:0 16px 40px rgba(229,9,20,.20);
+}
+.review-intro:after{
+  content:"★";position:absolute;right:12px;bottom:-60px;
+  font-size:210px;color:rgba(255,255,255,.09);
+}
+.review-intro h3{font-size:26px;font-weight:800;margin-bottom:14px;position:relative;z-index:1;letter-spacing:-.4px}
+.review-intro p{font-size:14px;line-height:1.8;color:#ffe5e8;position:relative;z-index:1}
+.review-form-card{
+  background:white;border:1px solid #eceef2;
+  padding:32px;border-radius:var(--radius);box-shadow:var(--shadow);
+}
+.review-form-card h3{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:20px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.form-group input,.form-group textarea{
+  width:100%;border:1px solid #dce2ec;
+  background:#fbfcfe;border-radius:10px;
+  padding:13px 14px;font-size:13px;outline:none;
+  transition:.2s;
+}
+.form-group input:focus,.form-group textarea:focus{
+  border-color:var(--red);box-shadow:0 0 0 3px rgba(229,9,20,.10)
+}
+.form-group textarea{min-height:105px;resize:vertical}
+.stars{display:flex;gap:8px;margin-bottom:8px}
+.stars button{
+  background:none;border:0;cursor:pointer;
+  color:#d5dbe5;font-size:28px;transition:transform .15s ease;
+}
+.stars button:hover{transform:scale(1.1)}
+.stars button.active{color:#ffb21b}
+.review-feedback{font-size:12px;font-weight:600;margin-top:12px;line-height:1.7}
+.review-list{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;margin-top:28px;
+}
+.review-item{
+  background:var(--paper);border:1px solid #eceef2;
+  border-radius:16px;padding:22px;
+}
+.review-item strong{font-size:14px;color:var(--ink)}
+.review-item .review-stars{color:#ffb21b;font-size:14px;margin:8px 0}
+.review-item p{font-size:13px;color:var(--muted);line-height:1.75;overflow-wrap:anywhere}
+.empty-reviews{
+  grid-column:1/-1;text-align:center;
+  padding:28px;color:var(--muted);font-size:13px;
+}
+
+/* CTA */
+.cta{
+  background:linear-gradient(115deg,#171b26,#292f3d);border-radius:var(--radius);
+  padding:42px 46px;color:white;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:25px;overflow:hidden;
+  position:relative;
+  box-shadow:var(--shadow);
+}
+.cta:after{
+  content:"";position:absolute;right:15%;top:-110px;
+  width:230px;height:230px;border:30px solid rgba(255,255,255,.05);
+  border-radius:50%;
+}
+.cta h2{font-size:clamp(22px,2.8vw,30px);font-weight:800;margin-bottom:9px;position:relative;z-index:1;letter-spacing:-.5px}
+.cta p{font-size:14px;color:#cbd5e1;line-height:1.7;position:relative;z-index:1}
+.cta .btn{position:relative;z-index:2;white-space:nowrap}
+
+/* FOOTER SAMA PERSIS DENGAN INDEX & TENTANG KAMI */
+.main-footer{background:#171b26;color:white;padding:70px 6% 30px 6%;font-size:14px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;margin-bottom:40px}
+.footer-logo-area{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.footer-logo-area img{height:42px;width:auto}
+.footer-logo-area h3{font-size:15px;font-weight:800;margin:0;color:white}
+.footer-info p{color:#94A3B8;line-height:1.6;margin:10px 0;display:flex;align-items:center;gap:12px}
+.footer-info i{color:var(--red);width:16px}
+.footer-bottom{border-top:1px solid #334155;padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;color:#64748B;font-size:12px}
+
+/* FLOATING WA */
+.wa-float{
+  position:fixed;right:22px;bottom:22px;z-index:900;
+  width:56px;height:56px;border-radius:50%;
+  display:grid;place-items:center;background:#16b95a;
+  color:white;font-size:28px;
+  box-shadow:0 10px 26px rgba(22,185,90,.35);
+  transition:transform .2s ease;
+}
+.wa-float:hover{transform:scale(1.07)}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+  .contact-grid,.social-grid{grid-template-columns:repeat(2,1fr)}
+  .location-layout{grid-template-columns:1fr}
+  .review-layout{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .hero{min-height:440px}
+  .hero-content{padding:68px 0}
+  .hero h1{font-size:32px;letter-spacing:-.8px}
+  .hero p{font-size:14px}
+  .hero-decoration{display:none}
+  .section{padding:60px 0}
+  .contact-grid,.social-grid{grid-template-columns:1fr}
+  .location-info{padding:26px}
+  .map-card iframe{min-height:310px}
+  .review-list{grid-template-columns:1fr}
+  .review-intro{padding:28px}
+  .review-form-card{padding:22px}
+  .cta{padding:30px 24px;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR SAMA PERSIS DENGAN INDEX & TENTANG KAMI -->
+<nav class="navbar">
+    <a href="index.html" class="logo-area">
+        <img src="logo%20ksl.png" alt="Logo CV Karyasula Indonesia Steel" onerror="this.style.display='none'">
+        <div class="logo-text">
+            <span class="title">CV KARYASULA INDONESIA STEEL</span>
+            <span class="subtitle">High-tech Manufacturing</span>
+        </div>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-i18n="nav_home">Beranda</a></li>
+        <li><a href="index.html#layanan" data-i18n="nav_services">Layanan</a></li>
+        <li><a href="tentang%20kami.html" data-i18n="nav_about">Tentang Kami</a></li>
+        <li><a class="active" href="kontak.html" data-i18n="nav_contact">Kontak</a></li>
+        <li><a href="#" id="adminLink" data-i18n="nav_admin">Pelayanan ADM</a></li>
+        <li class="language-switch"><select id="languageSelect" aria-label="Pilih bahasa"><option value="id">🇮🇩 Indonesia</option><option value="en">🇬🇧 English</option></select></li>
+        <li class="device-settings">
+            <button type="button" class="settings-trigger" id="settingsTrigger" aria-expanded="false" aria-controls="deviceMenu" aria-label="Pengaturan tampilan">
+                <i class="fa-solid fa-gear"></i><span data-i18n="nav_view"> Tampilan</span>
+            </button>
+            <div class="device-menu" id="deviceMenu">
+                <button type="button" data-view="auto" class="device-option" data-i18n="view_auto"><i class="fa-solid fa-wand-magic-sparkles"></i> Otomatis</button>
+                <button type="button" data-view="mobile" class="device-option" data-i18n="view_mobile"><i class="fa-solid fa-mobile-screen-button"></i> HP</button>
+                <button type="button" data-view="tablet" class="device-option" data-i18n="view_tablet"><i class="fa-solid fa-tablet-screen-button"></i> Tablet</button>
+                <button type="button" data-view="desktop" class="device-option" data-i18n="view_desktop"><i class="fa-solid fa-desktop"></i> Desktop</button>
+                <span class="device-status" id="txtStatusMode">Tampilan otomatis</span>
+            </div>
+        </li>
+        <li><a href="https://wa.me/6285608768680?text=Halo%20Karyasula%2C%20saya%20ingin%20meminta%20penawaran." class="btn-cta" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="nav_quote">Minta Penawaran</span></a></li>
+    </ul>
+</nav>
+
+<main id="publicPage">
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow"><i class="fa-solid fa-headset"></i> <span data-i18n="hero_eyebrow">Kami Siap Membantu Anda</span></div>
+      <h1 data-i18n-html="hero_title">HUBUNGI <span>KARYASULA</span><br>MITRA INDUSTRI ANDA</h1>
+      <p data-i18n="hero_desc">
+        Konsultasikan kebutuhan manufaktur baja, permesinan presisi,
+        produk industri, dan kerja sama bisnis bersama tim CV Karyasula Indonesia Steel.
+      </p>
+      <div class="hero-actions">
+        <a href="#informasi" class="btn"><i class="fa-solid fa-address-card"></i> <span data-i18n="hero_btn_info">Informasi Kontak</span></a>
+        <a href="https://wa.me/6285608768680" target="_blank" rel="noopener" class="btn-outline">
+          <i class="fa-brands fa-whatsapp"></i> <span data-i18n="hero_btn_wa">Hubungi WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <i class="fa-solid fa-industry hero-decoration"></i>
+</section>
+
+<!-- MARKETPLACE -->
+<section class="section marketplace-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="mini" data-i18n="mp_mini">Official Store</span>
+      <h2 data-i18n="mp_title">Temukan Kami di Marketplace</h2>
+      <p data-i18n="mp_desc">Kunjungi toko resmi Karyasula melalui platform belanja pilihan Anda.</p>
+      <div class="heading-line"></div>
+    </div>
+
+    <div class="social-grid">
+      <a class="social-card" href="https://shopee.co.id/karyasula_shop" target="_blank" rel="noopener">
+        <span class="social-icon shopee"><i class="fa-solid fa-bag-shopping"></i></span>
+        <span><strong>Shopee</strong><small>@karyasula_shop</small></span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+      </a>
+
+      <a class="social-card" href="https://www.lazada.co.id/shop/gvmv1tku" target="_blank" rel="noopener">
+        <span class="social-icon lazada"><i class="fa-solid fa-store"></i></span>
+        <span><strong>Lazada</strong><small>Official Store</small></span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+      </a>
+
+      <a class="social-card" href="https://www.tiktok.com/@karyasula_indonesia?_t=8jxEI9L9KxG&_r=1" target="_blank" rel="noopener">
+        <span class="social-icon tiktok"><i class="fa-brands fa-tiktok"></i></span>
+        <span><strong>TikTok</strong><small>@karyasula_indonesia</small></span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+      </a>
+
+      <a class="social-card" href="https://tokopedia.link/pRpfcLl8fHb" target="_blank" rel="noopener">
+        <span class="social-icon tokopedia"><i class="fa-solid fa-shop"></i></span>
+        <span><strong>Tokopedia</strong><small>Official Store</small></span>
+        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- INFORMASI KONTAK -->
+<section class="section" id="informasi">
+  <div class="container">
+    <div class="section-heading">
+      <span class="mini" data-i18n="info_mini">Customer Service</span>
+      <h2 data-i18n="info_title">Informasi & Kontak Perusahaan</h2>
+      <p data-i18n="info_desc">Temukan informasi resmi dan saluran komunikasi CV Karyasula Indonesia Steel.</p>
+      <div class="heading-line"></div>
+    </div>
+
+    <div class="contact-grid">
+      <article class="contact-card">
+        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <h3 data-i18n="card_addr_title">Alamat Workshop</h3>
+        <p id="contactAddress">Jalan Tembus Dlopo Tepus, Kabupaten Kediri, Jawa Timur, Indonesia</p>
+        <a class="card-link" target="_blank" rel="noopener"
+           href="https://www.google.com/maps/search/Jalan+Tembus+Dlopo+Tepus,+Kabupaten+Kediri,+Jawa+Timur,+Indonesia/@-7.8031364,112.0350854,16z?hl=id">
+          <span data-i18n="card_addr_link">Petunjuk lokasi</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </article>
+
+      <article class="contact-card">
+        <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <h3 data-i18n="card_wa_title">Telepon / WhatsApp</h3>
+        <p id="contactPhone">+62 856-0876-8680</p>
+        <a class="card-link" href="https://wa.me/6285608768680" target="_blank" rel="noopener">
+          <span data-i18n="card_wa_link">Chat sekarang</span> <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </article>
+
+      <article class="contact-card">
+        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+        <h3 data-i18n="card_email_title">Email Perusahaan</h3>
+        <p id="contactEmail">info@karyasula.com</p>
+        <a class="card-link" id="emailLink" href="mailto:info@karyasula.com">
+          <span data-i18n="card_email_link">Kirim email</span> <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </article>
+
+      <article class="contact-card">
+        <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+        <h3 data-i18n="card_hours_title">Jam Operasional</h3>
+        <p data-i18n-html="card_hours_desc">Senin – Sabtu<br>08.00 – 16.00 WIB<br>Minggu: Tutup</p>
+        <a class="card-link" href="https://wa.me/6285608768680" target="_blank" rel="noopener">
+          <span data-i18n="card_hours_link">Jadwalkan konsultasi</span> <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MAPS -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-heading">
+      <span class="mini" data-i18n="map_mini">Lokasi Kami</span>
+      <h2 data-i18n="map_title">Kunjungi Workshop Karyasula</h2>
+      <p data-i18n="map_desc">Kami siap menyambut kunjungan dan konsultasi langsung di workshop kami.</p>
+      <div class="heading-line"></div>
+    </div>
+
+    <div class="location-layout">
+      <div class="location-info">
+        <h3 data-i18n="loc_box_title">Lokasi Workshop</h3>
+        <p data-i18n="loc_box_desc">Temukan lokasi kami melalui peta berikut dan rencanakan kunjungan Anda.</p>
+
+        <div class="location-detail">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <strong data-i18n="loc_addr_label">Alamat</strong>
+            <span id="mapAddress">Jalan Tembus Dlopo Tepus, Kabupaten Kediri, Jawa Timur, Indonesia</span>
+          </div>
+        </div>
+
+        <div class="location-detail">
+          <i class="fa-solid fa-calendar-check"></i>
+          <div>
+            <strong data-i18n="loc_visit_label">Waktu Kunjungan</strong>
+            <span data-i18n="loc_visit_val">Senin – Sabtu, 08.00 – 16.00 WIB</span>
+          </div>
+        </div>
+
+        <div class="location-detail">
+          <i class="fa-solid fa-phone"></i>
+          <div>
+            <strong data-i18n="loc_contact_label">Kontak</strong>
+            <span id="mapPhone">+62 856-0876-8680</span>
+          </div>
+        </div>
+
+        <a class="btn" style="margin-top:27px;position:relative;z-index:2"
+           target="_blank" rel="noopener"
+           href="https://www.google.com/maps/search/Jalan+Tembus+Dlopo+Tepus,+Kabupaten+Kediri,+Jawa+Timur,+Indonesia/@-7.8031364,112.0350854,16z?hl=id">
+          <i class="fa-solid fa-map-location-dot"></i> <span data-i18n="loc_btn_gmaps">Buka Google Maps</span>
+        </a>
+      </div>
+
+      <div class="map-card">
+        <iframe
+          title="Peta lokasi workshop Karyasula"
+          src="https://maps.google.com/maps?q=-7.8031364,112.0350854&z=16&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RATING DAN ULASAN -->
+<section class="section review-section" id="ulasan">
+  <div class="container">
+    <div class="section-heading">
+      <span class="mini" data-i18n="rev_mini">Customer Experience</span>
+      <h2 data-i18n="rev_title">Rating & Ulasan Pelanggan</h2>
+      <p data-i18n="rev_desc">Pendapat Anda membantu kami meningkatkan kualitas layanan.</p>
+      <div class="heading-line"></div>
+    </div>
+
+    <div class="review-layout">
+      <div class="review-intro">
+        <h3 data-i18n="rev_intro_title">Bagaimana Pengalaman Anda?</h3>
+        <p data-i18n="rev_intro_desc">
+          Kami menghargai setiap masukan, kritik, dan saran.
+          Bagikan pengalaman Anda bersama CV Karyasula Indonesia Steel.
+        </p>
+      </div>
+
+      <div class="review-form-card">
+        <h3><i class="fa-solid fa-pen-to-square" style="color:var(--red)"></i> <span data-i18n="rev_form_title">Tulis Ulasan Anda</span></h3>
+
+        <form id="reviewForm">
+          <div class="form-group">
+            <label for="reviewName" data-i18n="rev_name_label">Nama / Perusahaan</label>
+            <input id="reviewName" type="text" maxlength="100"
+                   placeholder="Masukkan nama Anda" data-i18n-placeholder="rev_name_ph" required>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="rev_rating_label">Rating Pelayanan</label>
+            <div class="stars" id="starPicker" aria-label="Pilih rating">
+              <button type="button" data-rating="1" aria-label="1 bintang">★</button>
+              <button type="button" data-rating="2" aria-label="2 bintang">★</button>
+              <button type="button" data-rating="3" aria-label="3 bintang">★</button>
+              <button type="button" data-rating="4" aria-label="4 bintang">★</button>
+              <button type="button" data-rating="5" aria-label="5 bintang">★</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reviewText" data-i18n="rev_text_label">Ulasan / Pesan</label>
+            <textarea id="reviewText" maxlength="1500"
+                      placeholder="Tuliskan pengalaman Anda..." data-i18n-placeholder="rev_text_ph" required></textarea>
+          </div>
+
+          <button class="btn" id="submitReview" type="submit">
+            <i class="fa-solid fa-paper-plane"></i> <span data-i18n="rev_submit">KIRIM ULASAN</span>
+          </button>
+          <div class="review-feedback" id="reviewFeedback" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="review-list" id="reviewList">
+      <div class="empty-reviews" data-i18n="rev_loading">Memuat ulasan pelanggan...</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:65px">
+  <div class="container">
+    <div class="cta">
+      <div>
+        <h2 data-i18n="cta_title">Butuh Solusi Manufaktur Baja?</h2>
+        <p data-i18n="cta_desc">Diskusikan kebutuhan proyek Anda bersama tim Karyasula.</p>
+      </div>
+      <a class="btn" href="https://wa.me/6285608768680?text=Halo%20Karyasula%2C%20saya%20ingin%20berkonsultasi."
+         target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i> <span data-i18n="cta_btn">Hubungi Tim Kami</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER SAMA PERSIS DENGAN INDEX & TENTANG KAMI -->
+<footer id="kontak" class="main-footer">
+    <div class="footer-grid">
+        <div class="footer-info">
+            <div class="footer-logo-area">
+                <img src="logo%20ksl.png" alt="Logo CV Karyasula Indonesia Steel" onerror="this.style.display='none'">
+                <h3>CV KARYASULA INDONESIA STEEL</h3>
+            </div>
+            <p data-i18n="footer_description">Menyediakan layanan pengerjaan manufaktur baja, permesinan presisi tinggi, dan pengerjaan kustomisasi skala industri berat nasional.</p>
+        </div>
+        <div class="footer-info">
+            <h4 data-i18n="footer_contact_title" style="text-transform: uppercase; border-left: 3px solid var(--red); padding-left: 10px; margin-bottom: 20px;">Informasi Kontak</h4>
+            <p><i class="fa-solid fa-location-dot"></i> <span id="txt_alamat">Jalan Tembus Dlopo Tepus, Kabupaten Kediri, Jawa Timur, Indonesia</span></p>
+            <p><i class="fa-solid fa-envelope"></i> <span id="txt_email">info@karyasula.com</span></p>
+            <p><i class="fa-solid fa-phone"></i> <span id="txt_telp">+62 856-0876-8680</span></p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div id="footerCopyright">&copy; <span id="year"></span> CV Karyasula Indonesia Steel. All Rights Reserved.</div>
+        <div>High-Tech Manufacturing</div>
+    </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6285608768680" target="_blank"
+   rel="noopener" aria-label="Chat WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+/* ==================================================
+   KONFIGURASI SUPABASE - MENGGUNAKAN PROJECT INDEX
+================================================== */
+const SUPABASE_URL = "https://kqdmbivizhkqoskwdmbz.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxZG1iaXZpemhrcW9za3dkbWJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1MzUyNTgsImV4cCI6MjEwODExMTI1OH0.yvwvmXDK5HmUu3dxOCc-a6WULNZTe6JJIwS5pXUp0CQ";
+
+const db = window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+const $ = id => document.getElementById(id);
+
+/* PENGATURAN TAMPILAN PERANGKAT (SAMA DENGAN INDEX & TENTANG KAMI) */
+const viewportMeta = $('viewportMeta');
+const txtStatusMode = $('txtStatusMode');
+const settingsTrigger = $('settingsTrigger');
+const deviceMenu = $('deviceMenu');
+
+function kslLanguage(){
+  return localStorage.getItem('ksl_language') === 'en' ? 'en' : 'id';
+}
+
+function applyViewMode(){
+  const mode = localStorage.getItem('ksl_view_mode') || 'auto';
+  document.body.classList.remove('preview-mobile','preview-tablet','preview-desktop');
+  if(mode === 'mobile'){
+    document.body.classList.add('preview-mobile');
+    viewportMeta.setAttribute('content','width=390, initial-scale=1.0');
+    txtStatusMode.textContent = kslLanguage() === 'en' ? 'Mobile preview' : 'Pratinjau HP';
+  }else if(mode === 'tablet'){
+    document.body.classList.add('preview-tablet');
+    viewportMeta.setAttribute('content','width=820, initial-scale=1.0');
+    txtStatusMode.textContent = kslLanguage() === 'en' ? 'Tablet preview' : 'Pratinjau Tablet';
+  }else if(mode === 'desktop'){
+    document.body.classList.add('preview-desktop');
+    viewportMeta.setAttribute('content','width=1200, initial-scale=1.0');
+    txtStatusMode.textContent = kslLanguage() === 'en' ? 'Desktop preview' : 'Pratinjau Desktop';
+  }else{
+    viewportMeta.setAttribute('content','width=device-width, initial-scale=1.0');
+    txtStatusMode.textContent = kslLanguage() === 'en' ? 'Following device' : 'Mengikuti perangkat';
+  }
+  document.querySelectorAll('.device-option').forEach(opt => opt.classList.toggle('selected', opt.dataset.view === mode));
+}
+
+settingsTrigger.addEventListener('click', () => {
+  const isOpen = deviceMenu.classList.toggle('open');
+  settingsTrigger.setAttribute('aria-expanded', String(isOpen));
+});
+
+document.querySelectorAll('.device-option').forEach(opt => opt.addEventListener('click', () => {
+  localStorage.setItem('ksl_view_mode', opt.dataset.view);
+  applyViewMode();
+  deviceMenu.classList.remove('open');
+  settingsTrigger.setAttribute('aria-expanded', 'false');
+}));
+
+document.addEventListener('click', e => {
+  if(!e.target.closest('.device-settings')){
+    deviceMenu.classList.remove('open');
+    settingsTrigger.setAttribute('aria-expanded', 'false');
+  }
+});
+
+/* MENU MOBILE */
+const menuToggle = $('menuToggle');
+const navLinks = $('navLinks');
+const toggleIcon = menuToggle.querySelector('i');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+  if(navLinks.classList.contains('active')){
+    toggleIcon.classList.remove('fa-bars');
+    toggleIcon.classList.add('fa-xmark');
+  }else{
+    toggleIcon.classList.remove('fa-xmark');
+    toggleIcon.classList.add('fa-bars');
+  }
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    toggleIcon.classList.remove('fa-xmark');
+    toggleIcon.classList.add('fa-bars');
+  });
+});
+
+/* INTEGRASI BAHASA DENGAN INDEX & TENTANG KAMI (localStorage 'ksl_language') */
+const KSL_CONTACT_TEXT = {
+  id: {
+    nav_home: "Beranda",
+    nav_services: "Layanan",
+    nav_about: "Tentang Kami",
+    nav_contact: "Kontak",
+    nav_admin: "Pelayanan ADM",
+    nav_view: " Tampilan",
+    view_auto: " Otomatis",
+    view_mobile: " HP",
+    view_tablet: " Tablet",
+    view_desktop: " Desktop",
+    nav_quote: "Minta Penawaran",
+    hero_eyebrow: "Kami Siap Membantu Anda",
+    hero_title: "HUBUNGI <span>KARYASULA</span><br>MITRA INDUSTRI ANDA",
+    hero_desc: "Konsultasikan kebutuhan manufaktur baja, permesinan presisi, produk industri, dan kerja sama bisnis bersama tim CV Karyasula Indonesia Steel.",
+    hero_btn_info: "Informasi Kontak",
+    hero_btn_wa: "Hubungi WhatsApp",
+    mp_mini: "Official Store",
+    mp_title: "Temukan Kami di Marketplace",
+    mp_desc: "Kunjungi toko resmi Karyasula melalui platform belanja pilihan Anda.",
+    info_mini: "Customer Service",
+    info_title: "Informasi & Kontak Perusahaan",
+    info_desc: "Temukan informasi resmi dan saluran komunikasi CV Karyasula Indonesia Steel.",
+    card_addr_title: "Alamat Workshop",
+    card_addr_link: "Petunjuk lokasi",
+    card_wa_title: "Telepon / WhatsApp",
+    card_wa_link: "Chat sekarang",
+    card_email_title: "Email Perusahaan",
+    card_email_link: "Kirim email",
+    card_hours_title: "Jam Operasional",
+    card_hours_desc: "Senin – Sabtu<br>08.00 – 16.00 WIB<br>Minggu: Tutup",
+    card_hours_link: "Jadwalkan konsultasi",
+    map_mini: "Lokasi Kami",
+    map_title: "Kunjungi Workshop Karyasula",
+    map_desc: "Kami siap menyambut kunjungan dan konsultasi langsung di workshop kami.",
+    loc_box_title: "Lokasi Workshop",
+    loc_box_desc: "Temukan lokasi kami melalui peta berikut dan rencanakan kunjungan Anda.",
+    loc_addr_label: "Alamat",
+    loc_visit_label: "Waktu Kunjungan",
+    loc_visit_val: "Senin – Sabtu, 08.00 – 16.00 WIB",
+    loc_contact_label: "Kontak",
+    loc_btn_gmaps: "Buka Google Maps",
+    rev_mini: "Customer Experience",
+    rev_title: "Rating & Ulasan Pelanggan",
+    rev_desc: "Pendapat Anda membantu kami meningkatkan kualitas layanan.",
+    rev_intro_title: "Bagaimana Pengalaman Anda?",
+    rev_intro_desc: "Kami menghargai setiap masukan, kritik, dan saran. Bagikan pengalaman Anda bersama CV Karyasula Indonesia Steel.",
+    rev_form_title: "Tulis Ulasan Anda",
+    rev_name_label: "Nama / Perusahaan",
+    rev_name_ph: "Masukkan nama Anda",
+    rev_rating_label: "Rating Pelayanan",
+    rev_text_label: "Ulasan / Pesan",
+    rev_text_ph: "Tuliskan pengalaman Anda...",
+    rev_submit: "KIRIM ULASAN",
+    rev_loading: "Memuat ulasan pelanggan...",
+    cta_title: "Butuh Solusi Manufaktur Baja?",
+    cta_desc: "Diskusikan kebutuhan proyek Anda bersama tim Karyasula.",
+    cta_btn: "Hubungi Tim Kami",
+    footer_contact_title: "Informasi Kontak",
+    footer_description: "Menyediakan layanan pengerjaan manufaktur baja, permesinan presisi tinggi, dan pengerjaan kustomisasi skala industri berat nasional."
+  },
+  en: {
+    nav_home: "Home",
+    nav_services: "Services",
+    nav_about: "About Us",
+    nav_contact: "Contact",
+    nav_admin: "Admin Services",
+    nav_view: " Display",
+    view_auto: " Automatic",
+    view_mobile: " Mobile",
+    view_tablet: " Tablet",
+    view_desktop: " Desktop",
+    nav_quote: "Request a Quote",
+    hero_eyebrow: "We Are Ready to Assist You",
+    hero_title: "CONTACT <span>KARYASULA</span><br>YOUR INDUSTRIAL PARTNER",
+    hero_desc: "Consult your steel manufacturing, precision machining, industrial product, and business partnership needs with the CV Karyasula Indonesia Steel team.",
+    hero_btn_info: "Contact Information",
+    hero_btn_wa: "Contact via WhatsApp",
+    mp_mini: "Official Store",
+    mp_title: "Find Us on Marketplace",
+    mp_desc: "Visit Karyasula official stores across your preferred shopping platforms.",
+    info_mini: "Customer Service",
+    info_title: "Company Information & Contacts",
+    info_desc: "Find official information and communication channels of CV Karyasula Indonesia Steel.",
+    card_addr_title: "Workshop Address",
+    card_addr_link: "Get directions",
+    card_wa_title: "Phone / WhatsApp",
+    card_wa_link: "Chat now",
+    card_email_title: "Company Email",
+    card_email_link: "Send email",
+    card_hours_title: "Operating Hours",
+    card_hours_desc: "Monday – Saturday<br>08:00 AM – 04:00 PM WIB<br>Sunday: Closed",
+    card_hours_link: "Schedule consultation",
+    map_mini: "Our Location",
+    map_title: "Visit Karyasula Workshop",
+    map_desc: "We welcome your visit and direct consultation at our workshop.",
+    loc_box_title: "Workshop Location",
+    loc_box_desc: "Find our location on the map below and plan your visit.",
+    loc_addr_label: "Address",
+    loc_visit_label: "Visiting Hours",
+    loc_visit_val: "Monday – Saturday, 08:00 AM – 04:00 PM WIB",
+    loc_contact_label: "Contact",
+    loc_btn_gmaps: "Open Google Maps",
+    rev_mini: "Customer Experience",
+    rev_title: "Customer Ratings & Reviews",
+    rev_desc: "Your feedback helps us continuously improve our service quality.",
+    rev_intro_title: "How Was Your Experience?",
+    rev_intro_desc: "We value every piece of feedback, suggestion, and comment. Share your experience with CV Karyasula Indonesia Steel.",
+    rev_form_title: "Write Your Review",
+    rev_name_label: "Name / Company",
+    rev_name_ph: "Enter your name",
+    rev_rating_label: "Service Rating",
+    rev_text_label: "Review / Message",
+    rev_text_ph: "Write about your experience...",
+    rev_submit: "SUBMIT REVIEW",
+    rev_loading: "Loading customer reviews...",
+    cta_title: "Need Steel Manufacturing Solutions?",
+    cta_desc: "Discuss your project requirements with the Karyasula team.",
+    cta_btn: "Contact Our Team",
+    footer_contact_title: "Contact Information",
+    footer_description: "Providing steel manufacturing, high-precision machining, and customized heavy-industry fabrication services."
+  }
+};
+
+function applyKslLanguage(lang){
+  lang = lang === 'en' ? 'en' : 'id';
+  localStorage.setItem('ksl_language', lang);
+  document.documentElement.lang = lang;
+  const dict = KSL_CONTACT_TEXT[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    if(dict[el.dataset.i18n] !== undefined) el.textContent = dict[el.dataset.i18n];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    if(dict[el.dataset.i18nHtml] !== undefined) el.innerHTML = dict[el.dataset.i18nHtml];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    if(dict[el.dataset.i18nPlaceholder] !== undefined) el.placeholder = dict[el.dataset.i18nPlaceholder];
+  });
+  if($('languageSelect')) $('languageSelect').value = lang;
+  applyViewMode();
+}
+
+$('languageSelect')?.addEventListener('change', e => applyKslLanguage(e.target.value));
+window.addEventListener('storage', e => {
+  if(e.key === 'ksl_language' || e.key === 'ksl_view_mode') applyKslLanguage(kslLanguage());
+});
+
+/* AKSES PELAYANAN ADM - SESUAI INDEX */
+document.getElementById('adminLink').addEventListener('click', event => {
+  event.preventDefault();
+  const password = prompt("Masukkan Sandi Verifikasi Pelayanan ADM:");
+  if(password === "karyasula123"){
+    window.location.href = "kasir.html";
+  }else if(password !== null){
+    alert("Sandi salah!");
+  }
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* AMBIL KONTAK DARI KONFIGURASI INDEX */
+async function loadCompanyContact(){
+  if(!db) return;
+
+  try{
+    const {data,error} = await db
+      .from('konfigurasi_hero')
+      .select('*')
+      .eq('id',1)
+      .maybeSingle();
+
+    if(error) throw error;
+    if(!data) return;
+
+    if(data.kontak_alamat){
+      document.getElementById('contactAddress').textContent = data.kontak_alamat;
+      document.getElementById('mapAddress').textContent = data.kontak_alamat;
+      if(document.getElementById('txt_alamat')) document.getElementById('txt_alamat').textContent = data.kontak_alamat;
+    }
+
+    if(data.kontak_email){
+      document.getElementById('contactEmail').textContent = data.kontak_email;
+      document.getElementById('emailLink').href = 'mailto:' + data.kontak_email;
+      if(document.getElementById('txt_email')) document.getElementById('txt_email').textContent = data.kontak_email;
+    }
+
+    if(data.kontak_telp){
+      document.getElementById('contactPhone').textContent = data.kontak_telp;
+      if(document.getElementById('mapPhone')) document.getElementById('mapPhone').textContent = data.kontak_telp;
+      if(document.getElementById('txt_telp')) document.getElementById('txt_telp').textContent = data.kontak_telp;
+    }
+  }catch(error){
+    console.warn('Konfigurasi kontak menggunakan data default:',error.message);
+  }
+}
+
+/* RATING */
+let selectedRating = 0;
+
+const starButtons = document.querySelectorAll('#starPicker button');
+
+starButtons.forEach(button => {
+  button.addEventListener('click',()=>{
+    selectedRating = Number(button.dataset.rating);
+    starButtons.forEach(star=>{
+      star.classList.toggle(
+        'active',
+        Number(star.dataset.rating) <= selectedRating
+      );
+    });
+  });
+});
+
+/* KIRIM ULASAN */
+document.getElementById('reviewForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+
+  const feedback = document.getElementById('reviewFeedback');
+  const submit = document.getElementById('submitReview');
+  const isEn = kslLanguage() === 'en';
+
+  const nama = document.getElementById('reviewName').value.trim();
+  const ulasan = document.getElementById('reviewText').value.trim();
+
+  if(!nama || !ulasan){
+    feedback.style.color = '#dc2626';
+    feedback.textContent = isEn ? 'Name and review are required.' : 'Nama dan ulasan wajib diisi.';
+    return;
+  }
+
+  if(!selectedRating){
+    feedback.style.color = '#dc2626';
+    feedback.textContent = isEn ? 'Please select a star rating first.' : 'Silakan pilih rating bintang terlebih dahulu.';
+    return;
+  }
+
+  if(!db){
+    feedback.style.color = '#dc2626';
+    feedback.textContent = isEn ? 'Service connection is not available.' : 'Koneksi layanan belum tersedia.';
+    return;
+  }
+
+  submit.disabled = true;
+  submit.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${isEn ? 'Sending...' : 'Mengirim...'}`;
+
+  try{
+    const {error} = await db.from('ulasan_kontak').insert([{
+      nama,
+      rating:selectedRating,
+      ulasan,
+      status:'pending'
+    }]);
+
+    if(error) throw error;
+
+    feedback.style.color = '#159447';
+    feedback.textContent = isEn
+      ? 'Thank you! Your review has been submitted and is awaiting admin approval.'
+      : 'Terima kasih! Ulasan berhasil dikirim dan menunggu persetujuan admin.';
+
+    event.target.reset();
+    selectedRating = 0;
+    starButtons.forEach(star=>star.classList.remove('active'));
+
+  }catch(error){
+    feedback.style.color = '#dc2626';
+    feedback.textContent = (isEn ? 'Review failed to send: ' : 'Ulasan belum berhasil dikirim: ') + error.message;
+  }finally{
+    submit.disabled = false;
+    submit.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span data-i18n="rev_submit">${KSL_CONTACT_TEXT[kslLanguage()].rev_submit}</span>`;
+  }
+});
+
+/* TAMPILKAN ULASAN YANG SUDAH DISETUJUI */
+async function loadReviews(){
+  const list = document.getElementById('reviewList');
+  const isEn = kslLanguage() === 'en';
+
+  if(!db){
+    list.innerHTML = `<div class="empty-reviews">${isEn ? 'Review service is not connected.' : 'Layanan ulasan belum terhubung.'}</div>`;
+    return;
+  }
+
+  try{
+    const {data,error} = await db
+      .from('ulasan_kontak')
+      .select('id,nama,rating,ulasan,created_at')
+      .eq('status','published')
+      .order('created_at',{ascending:false})
+      .limit(9);
+
+    if(error) throw error;
+
+    if(!data || data.length === 0){
+      list.innerHTML = `<div class="empty-reviews">${isEn ? 'No published reviews yet. Be the first customer to leave a review!' : 'Belum ada ulasan yang dipublikasikan. Jadilah pelanggan pertama yang memberikan ulasan!'}</div>`;
+      return;
+    }
+
+    list.replaceChildren();
+
+    data.forEach(item=>{
+      const card = document.createElement('article');
+      card.className = 'review-item';
+
+      const name = document.createElement('strong');
+      name.textContent = item.nama;
+
+      const stars = document.createElement('div');
+      stars.className = 'review-stars';
+      stars.textContent = '★'.repeat(Math.max(0,Math.min(5,Number(item.rating)||0)));
+
+      const comment = document.createElement('p');
+      comment.textContent = item.ulasan;
+
+      card.append(name,stars,comment);
+      list.appendChild(card);
+    });
+
+  }catch(error){
+    console.error('Gagal memuat ulasan:',error);
+    list.innerHTML = `<div class="empty-reviews">${isEn ? 'Unable to load reviews.' : 'Ulasan belum dapat dimuat.'}</div>`;
+  }
+}
+
+applyKslLanguage(kslLanguage());
+loadCompanyContact();
+loadReviews();
+</script>
+
+</body>
+</html>
