@@ -1,0 +1,19 @@
+{
+  "id": "./absensi.html",
+  "name": "Absensi Karyawan Karyasula",
+  "short_name": "Absensi KSL",
+  "description": "Aplikasi absensi karyawan CV Karyasula Indonesia Steel",
+  "start_url": "./absensi.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f8fb",
+  "theme_color": "#c90018",
+  "icons": [
+    {
+      "src": "./icon-absensi.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
