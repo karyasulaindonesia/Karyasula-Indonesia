@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#c90018">
   <meta name="description" content="Aplikasi absensi karyawan CV Karyasula Indonesia Steel.">
-  <link rel="manifest" href="manifest-absensi.webmanifest">
+  <link rel="manifest" href="manifest-absensi.webmanifest?v=3">
+  <link rel="apple-touch-icon" href="./logo%20ksl.png">
   <title>Absensi Karyawan · CV Karyasula Indonesia Steel</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
@@ -43,6 +44,18 @@
     .history-chip b{display:block;color:#202638;font-size:16px}
     .history-print-title{display:none}
     .history-empty{text-align:center;padding:28px 12px;color:#697084}
+    .history-detail-row td{padding:0!important;background:#fbfcfe}
+    .history-detail{padding:10px 12px;border:1px solid #e7e9ef;border-radius:12px;margin:5px 0 10px;background:#fff}
+    .history-detail summary{cursor:pointer;color:#b90018;font-weight:800;padding:4px 0}
+    .history-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+    .history-detail-card{border:1px solid #e9ebf0;border-radius:11px;padding:12px;min-width:0;background:#fafbfc}
+    .history-detail-card h4{margin:0 0 8px;color:#252b3d;font-size:14px}
+    .history-detail-card p{margin:5px 0;font-size:12px;overflow-wrap:anywhere}
+    .history-detail-card a{color:#b90018;font-weight:700;text-decoration:none}
+    .history-photo{display:block;width:110px;height:84px;object-fit:cover;border-radius:8px;margin-top:7px;border:1px solid #e3e5eb}
+    .history-status{display:inline-block;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:800;background:#dcf5e5;color:#08743a}
+    .history-status.late{background:#ffe3e6;color:#b00018}
+    @media(max-width:650px){.history-detail-grid{grid-template-columns:1fr}.history-detail{padding:9px}}
     .action-hint{font-size:12px;color:#697084;margin:9px 2px 0;line-height:1.5}
     .nav-card .nav-item{width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit}
     .nav-card .nav-item.active{background:linear-gradient(110deg,var(--red),#b80015);color:#fff}
@@ -163,7 +176,7 @@
           <div>CV Karyasula Indonesia Steel · Periode dua bulan terakhir</div>
         </div>
         <h2>Riwayat Absensi Saya</h2>
-        <p class="muted">Riwayat kehadiran akun Anda selama dua bulan terakhir. Data hanya menampilkan absensi milik akun yang sedang masuk.</p>
+        <p class="muted">Riwayat kehadiran dua bulan terakhir. Buka bagian detail pada setiap tanggal untuk melihat koordinat, akurasi GPS, waktu lengkap, dan foto bukti absensi.</p>
         <div class="history-toolbar">
           <div class="history-summary">
             <div class="history-chip"><b id="historyCount">0</b>Hari tercatat</div>
@@ -173,7 +186,7 @@
         </div>
         <div class="table-wrap">
           <table class="simple-table">
-            <thead><tr><th>No.</th><th>Tanggal</th><th>Jam Masuk</th><th>Jam Pulang</th><th>Status</th></tr></thead>
+            <thead><tr><th>No.</th><th>Tanggal</th><th>Jam Masuk</th><th>Jam Pulang</th><th>Keterangan</th></tr></thead>
             <tbody id="historyRows"><tr><td colspan="5">Memuat riwayat...</td></tr></tbody>
           </table>
         </div>
@@ -435,9 +448,23 @@
       body.innerHTML='<tr><td colspan="5">Memuat riwayat absensi...</td></tr>';
       byId('historyMsg').textContent='';
       const from=twoMonthsAgo();
+      const showDateTime=value=>value?new Date(value).toLocaleString('id-ID',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}):'-';
+      const coord=(lat,lng,accuracy)=>{
+        if(lat===null||lat===undefined||lng===null||lng===undefined||lat===''||lng==='')return '<span class="muted">Koordinat tidak tersedia pada data ini</span>';
+        const a=Number(lat),b=Number(lng);if(!Number.isFinite(a)||!Number.isFinite(b))return '<span class="muted">Koordinat tidak valid</span>';
+        const pair=`${a.toFixed(6)}, ${b.toFixed(6)}`;
+        const acc=(accuracy!==null&&accuracy!==undefined&&accuracy!=='')?` · Akurasi ±${safe(Math.round(Number(accuracy)))} meter`:'';
+        const map=`https://www.google.com/maps?q=${encodeURIComponent(a+','+b)}`;
+        return `<a href="${map}" target="_blank" rel="noopener">${safe(pair)} · Lihat peta</a>${acc}`;
+      };
+      const photo=url=>{
+        if(!url)return '<span class="muted">Foto tidak tersedia</span>';
+        const valid=/^https:\/\//i.test(String(url));if(!valid)return '<span class="muted">Tautan foto tidak valid</span>';
+        const u=safe(url);return `<a href="${u}" target="_blank" rel="noopener">Buka foto bukti</a><a href="${u}" target="_blank" rel="noopener"><img class="history-photo" src="${u}" alt="Foto bukti absensi" loading="lazy"></a>`;
+      };
       try{
         const {data,error}=await sb.from('attendance_records')
-          .select('work_date,checkin_at,checkout_at,status')
+          .select('work_date,checkin_at,checkout_at,status,latitude,longitude,gps_accuracy,checkin_photo,checkout_latitude,checkout_longitude,checkout_accuracy,checkout_photo')
           .eq('employee_id',prof.id)
           .gte('work_date',from)
           .order('work_date',{ascending:false})
@@ -452,11 +479,16 @@
         }
         body.innerHTML=rows.map((r,i)=>{
           const status=r.status||(!r.checkout_at?'Belum Absen Pulang':'Hadir');
-          return `<tr><td>${i+1}</td><td>${safe(absensiFormatDate(r.work_date))}</td><td>${safe(absensiFormatTime(r.checkin_at))}</td><td>${safe(absensiFormatTime(r.checkout_at))}</td><td>${safe(status)}</td></tr>`;
+          const isLate=String(status).toLowerCase().includes('terlambat');
+          const badge=`<span class="history-status ${isLate?'late':''}">${safe(status)}</span>`;
+          const inTime=showDateTime(r.checkin_at),outTime=showDateTime(r.checkout_at);
+          const inDetail=`<div class="history-detail-card"><h4>Absen Masuk</h4><p><b>Waktu:</b> ${safe(inTime)}</p><p><b>Koordinat:</b> ${coord(r.latitude,r.longitude,r.gps_accuracy)}</p><p><b>Foto:</b></p>${photo(r.checkin_photo)}</div>`;
+          const outDetail=`<div class="history-detail-card"><h4>Absen Pulang</h4><p><b>Waktu:</b> ${safe(outTime)}</p><p><b>Koordinat:</b> ${coord(r.checkout_latitude,r.checkout_longitude,r.checkout_accuracy)}</p><p><b>Foto:</b></p>${photo(r.checkout_photo)}</div>`;
+          return `<tr><td>${i+1}</td><td>${safe(absensiFormatDate(r.work_date))}</td><td>${safe(absensiFormatTime(r.checkin_at))}</td><td>${safe(absensiFormatTime(r.checkout_at))}</td><td>${badge}</td></tr><tr class="history-detail-row"><td colspan="5"><details class="history-detail"><summary>Lihat detail GPS, waktu, dan foto</summary><div class="history-detail-grid">${inDetail}${outDetail}</div></details></td></tr>`;
         }).join('');
       }catch(e){
         body.innerHTML=`<tr><td colspan="5">Riwayat belum dapat dimuat: ${safe(e.message||e)}</td></tr>`;
-        byId('historyMsg').textContent='Periksa koneksi dan kebijakan akses tabel attendance_records di Supabase.';
+        byId('historyMsg').textContent='Periksa koneksi dan kebijakan akses tabel attendance_records di Supabase. Jika muncul pesan kolom tidak ditemukan, periksa nama kolom GPS/foto pada tabel.';
       }
     }
     function printHistory(){
