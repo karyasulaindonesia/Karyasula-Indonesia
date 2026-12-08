@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Data Karyawan · CV Karyasula Indonesia Steel</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff5f5;color:#202535;font:15px 'Segoe UI',Arial,sans-serif}
+    header{background:#fff;padding:16px 5%;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+    a{color:#d91020;text-decoration:none;font-weight:600}
+    main{max-width:1100px;margin:28px auto;padding:0 16px}
+    section{background:#fff;border:1px solid #eee;border-radius:16px;padding:24px;margin:16px 0;box-shadow:0 6px 20px rgba(0,0,0,0.03)}
+    input{padding:10px;border:1px solid #ddd;border-radius:8px;margin:4px 0 12px;width:100%;font-size:14px}
+    button{padding:9px 14px;background:#d91020;color:#fff;border:0;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px}
+    button.sec{background:#334155}
+    button.warn{background:#d97706}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    td,th{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+    .badge{padding:3px 9px;border-radius:12px;font-size:12px;font-weight:600}
+    .aktif{background:#dcfce7;color:#166534}
+    .nonaktif{background:#fee2e2;color:#991b1b}
+    .muted{color:#64748b;font-size:13px}
+    .modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+    .modal.show{display:flex}.modal-card{background:#fff;border-radius:14px;padding:22px;width:min(420px,100%);box-shadow:0 15px 45px #0003}
+    .password-wrap{display:flex;gap:8px;align-items:center}.password-wrap input{margin-bottom:12px}
+    .password-wrap button{white-space:nowrap;margin-top:-8px}
+    button.danger{background:#991b1b}
+    button:disabled{opacity:.55;cursor:wait}
+    .emp-photo{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fee2e2;vertical-align:middle;border:2px solid #fff;box-shadow:0 1px 5px #0002}.photo-empty{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#c90018;color:#fff;font-weight:800;vertical-align:middle}
+  </style>
+</head>
+<body>
+  <header>
+    <b>CV KARYASULA INDONESIA STEEL · DATA KARYAWAN</b>
+    <a href="portal-adm.html">&larr; Kembali ke Portal ADM</a>
+  </header>
+
+  <main>
+    <section id="login">
+      <h2 style="margin-top:0">Login Administrator</h2>
+      <input id="email" placeholder="Email admin">
+      <input id="pass" type="password" placeholder="Password">
+      <button onclick="adminLogin()">Masuk</button>
+      <p id="msg" style="color:#d91020"></p>
+    </section>
+
+    <div id="panel" hidden>
+      <!-- FORM TAMBAH KARYAWAN -->
+      <section>
+        <h3 style="margin-top:0">Tambah Akun Karyawan Baru</h3>
+        <div class="grid">
+          <div><label>Username Login *</label><input id="new_u" placeholder="contoh: ahmad"></div>
+          <div><label>Password Awal *</label><div class="password-wrap"><input id="new_p" type="password" placeholder="Min. 6 karakter" autocomplete="new-password"><button type="button" class="sec" onclick="togglePasswordVisibility('new_p', this)">Lihat</button></div></div>
+          <div><label>Nama Lengkap *</label><input id="new_name" placeholder="Ahmad Fauzi"></div>
+          <div><label>Departemen / Bagian</label><input id="new_dept" placeholder="Produksi / Gudang / Las"></div>
+          <div><label>No. WhatsApp</label><input id="new_wa" placeholder="0812..."></div>
+          <div><label>Alamat</label><input id="new_addr" placeholder="Alamat domisili"></div>
+        </div>
+        <button id="btnAdd" onclick="addEmployee()">+ Simpan & Buat Akun Karyawan</button>
+      </section>
+
+      <!-- TABEL KARYAWAN -->
+      <section>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Daftar Karyawan</h3>
+          <button class="sec" onclick="loadEmployees()">Refresh Data</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Username</th>
+                <th>Password baru (sesi admin)</th>
+                <th>Nama Lengkap</th>
+                <th>Bagian</th>
+                <th>WhatsApp</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="empRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="passwordModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+    <div class="modal-card">
+      <h3 id="passwordTitle" style="margin-top:0">Reset Password Karyawan</h3>
+      <p id="passwordUser" class="muted"></p>
+      <label for="resetPasswordInput">Password baru (minimal 6 karakter)</label>
+      <div class="password-wrap">
+        <input id="resetPasswordInput" type="password" autocomplete="new-password" placeholder="Masukkan password baru">
+        <button type="button" class="sec" onclick="togglePasswordVisibility('resetPasswordInput', this)">Lihat</button>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="sec" onclick="closePasswordModal()">Batal</button>
+        <button type="button" id="saveResetPassword" onclick="saveResetPassword()">Simpan Password</button>
+      </div>
+      <p class="muted">Password lama tidak dapat dilihat. Password baru akan menggantikannya setelah disimpan.</p>
+    </div>
+  </div>
+
+  <div id="viewPasswordModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="viewPasswordTitle">
+    <div class="modal-card">
+      <h3 id="viewPasswordTitle" style="margin-top:0">Password terakhir</h3>
+      <p id="viewPasswordUser" class="muted"></p>
+      <div class="password-wrap">
+        <input id="viewPasswordValue" type="password" readonly autocomplete="off">
+        <button type="button" class="sec" onclick="togglePasswordVisibility('viewPasswordValue', this)">Lihat</button>
+      </div>
+      <p class="muted">Password yang baru dibuat atau di-reset admin hanya dapat dilihat selama halaman admin ini masih terbuka. Supabase Auth tidak menyediakan password lama untuk dibaca kembali.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="sec" onclick="copyCurrentPassword()">Salin</button>
+        <button type="button" onclick="closeViewPasswordModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let resetTarget = null;
+    // Password hanya disimpan sementara di memori halaman, tidak ditulis ke database/localStorage.
+    const recentPasswords = new Map();
+    function togglePasswordVisibility(inputId, button) {
+      const input = $(inputId);
+      input.type = input.type === 'password' ? 'text' : 'password';
+      button.textContent = input.type === 'password' ? 'Lihat' : 'Sembunyikan';
+    }
+    function closePasswordModal() {
+      $('passwordModal').classList.remove('show');
+      $('resetPasswordInput').value = '';
+      $('resetPasswordInput').type = 'password';
+      resetTarget = null;
+    }
+    function rememberPassword(uid, username, password) {
+      recentPasswords.set(String(uid), { username: String(username || ''), password: String(password), savedAt: new Date().toISOString() });
+    }
+    function openViewPasswordModal(uid) {
+      const item = recentPasswords.get(String(uid));
+      if (!item) return alert('Password tidak tersedia. Password ini dibuat sebelum halaman admin dibuka atau setelah halaman dimuat ulang. Gunakan Reset Password untuk membuat password baru yang dapat dilihat.');
+      $('viewPasswordUser').textContent = 'Akun: ' + item.username;
+      $('viewPasswordValue').value = item.password;
+      $('viewPasswordValue').type = 'password';
+      $('viewPasswordModal').classList.add('show');
+    }
+    function closeViewPasswordModal() {
+      $('viewPasswordModal').classList.remove('show');
+      $('viewPasswordValue').value = '';
+      $('viewPasswordValue').type = 'password';
+    }
+    async function copyCurrentPassword() {
+      const value = $('viewPasswordValue').value;
+      if (!value) return;
+      try { await navigator.clipboard.writeText(value); alert('Password berhasil disalin.'); }
+      catch (_) { $('viewPasswordValue').type = 'text'; $('viewPasswordValue').select(); alert('Silakan salin password yang dipilih.'); }
+    }
+
+    function openPasswordModal(uid, uname) {
+      resetTarget = { uid, uname: decodeURIComponent(uname) };
+      $('passwordUser').textContent = 'Akun: ' + resetTarget.uname;
+      $('resetPasswordInput').value = '';
+      $('passwordModal').classList.add('show');
+      $('resetPasswordInput').focus();
+    }
+    function escapeHtml(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function escapeAttr(v) { return escapeHtml(v).replace(/`/g, '&#96;'); }
+
+    async function adminLogin() {
+      if (typeof sb === 'undefined' || !sb?.auth) { $('msg').textContent = 'Supabase belum terhubung. Periksa config.js dan koneksi internet.'; return; }
+      const email = $('email').value.trim(), password = $('pass').value;
+      if (!email || !password) { $('msg').textContent = 'Email dan password admin wajib diisi.'; return; }
+      const btn = document.querySelector('#login button'); btn.disabled = true;
+      try {
+        const r = await sb.auth.signInWithPassword({ email, password });
+        if (r.error) { $('msg').textContent = r.error.message; return; }
+        await checkSession();
+      } catch (e) { $('msg').textContent = e.message || 'Login admin gagal.'; }
+      finally { btn.disabled = false; }
+    }
+
+    async function checkSession() {
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user) return;
+      const p = await sb.from('employee_profiles').select('role,active').eq('id', user.id).single();
+      if (p.data?.role !== 'admin' || !p.data?.active) {
+        await sb.auth.signOut();
+        return alert('Akses admin ditolak.');
+      }
+      $('login').hidden = true;
+      $('panel').hidden = false;
+      await loadEmployees();
+    }
+
+    async function addEmployee() {
+      const u = $('new_u').value.trim().toLowerCase();
+      const p = $('new_p').value;
+      const name = $('new_name').value.trim();
+      if (!u || !p || !name) return alert('Username, Password, dan Nama Lengkap wajib diisi!');
+      if (!/^[a-z0-9._-]{3,30}$/.test(u)) return alert('Username 3-30 karakter: gunakan huruf kecil, angka, titik, garis bawah, atau strip.');
+      if (p.length < 6) return alert('Password minimal 6 karakter.');
+      if (typeof LOGIN_DOMAIN === 'undefined' || !LOGIN_DOMAIN) return alert('LOGIN_DOMAIN tidak ditemukan di config.js. Periksa konfigurasi login absensi.');
+
+      const btn = $('btnAdd');
+      btn.disabled = true; btn.textContent = 'Membuat akun...';
+      try {
+        const { error } = await sb.rpc('admin_create_employee', {
+          p_username: u,
+          p_password: p,
+          p_full_name: name,
+          p_department: $('new_dept').value.trim(),
+          p_whatsapp: $('new_wa').value.trim(),
+          p_address: $('new_addr').value.trim(),
+          p_email: u + '@' + LOGIN_DOMAIN
+        });
+        if (error) throw error;
+
+        const { data: createdProfile, error: findError } = await sb.from('employee_profiles').select('id,username').eq('username', u).maybeSingle();
+        if (findError) throw findError;
+        if (createdProfile?.id) rememberPassword(createdProfile.id, createdProfile.username || u, p);
+        alert('Akun karyawan "' + u + '" berhasil dibuat. Password baru dapat dilihat sementara melalui tombol Lihat Password selama halaman admin ini masih terbuka.');
+        ['new_u', 'new_p', 'new_name', 'new_dept', 'new_wa', 'new_addr'].forEach(id => $(id).value = '');
+        await loadEmployees();
+      } catch (e) {
+        const detail = e?.message || String(e);
+        alert('Gagal membuat akun: ' + detail + '\n\nPastikan fungsi SQL admin_create_employee versi terbaru sudah dijalankan di Supabase, username belum dipakai, dan LOGIN_DOMAIN sama dengan konfigurasi absensi.');
+      } finally {
+        btn.disabled = false; btn.textContent = '+ Simpan & Buat Akun Karyawan';
+      }
+    }
+
+    async function loadEmployees() {
+      const { data, error } = await sb.from('employee_profiles').select('*').eq('role', 'employee').order('full_name');
+      if (error) return alert(error.message);
+      $('empRows').innerHTML = data.map(e => `
+        <tr>
+          <td>${e.photo_url ? `<img class="emp-photo" src="${escapeAttr(e.photo_url)}" alt="Foto ${escapeAttr(e.full_name)}">` : `<span class="photo-empty">${escapeHtml((e.full_name||'K').trim().charAt(0).toUpperCase())}</span>`}</td>
+          <td><b>${escapeHtml(e.username)}</b></td>
+          <td><button type="button" class="sec" onclick="openViewPasswordModal('${e.id}')">Lihat Password</button></td>
+          <td>${escapeHtml(e.full_name || '-')}</td>
+          <td>${escapeHtml(e.department || '-')}</td>
+          <td>${escapeHtml(e.whatsapp || '-')}</td>
+          <td><span class="badge ${e.active ? 'aktif' : 'nonaktif'}">${e.active ? 'Aktif' : 'Nonaktif'}</span></td>
+          <td>
+            <button class="warn" onclick="openPasswordModal('${e.id}', '${encodeURIComponent(String(e.username || ''))}')">Reset Password</button>
+            <button class="sec" onclick="toggleActive('${e.id}', ${e.active})">${e.active ? 'Nonaktifkan' : 'Aktifkan'}</button>
+            <button class="danger" onclick="deleteEmployee('${e.id}', '${encodeURIComponent(String(e.username || ''))}')">Hapus Akun</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function saveResetPassword() {
+      if (!resetTarget) return;
+      const np = $('resetPasswordInput').value;
+      if (np.length < 6) return alert('Password minimal 6 karakter.');
+      const btn = $('saveResetPassword');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        const { error } = await sb.rpc('admin_reset_password', { p_user_id: resetTarget.uid, p_new_password: np });
+        if (error) throw error;
+        rememberPassword(resetTarget.uid, resetTarget.uname, np);
+        alert('Password akun ' + resetTarget.uname + ' berhasil diperbarui. Password baru dapat dilihat sementara melalui tombol Lihat Password.');
+        closePasswordModal();
+      } catch (e) { alert('Gagal reset password: ' + (e?.message || e) + '\nPastikan fungsi SQL admin_reset_password sudah dijalankan.'); }
+      finally { btn.disabled = false; btn.textContent = 'Simpan Password'; }
+    }
+
+    async function deleteEmployee(uid, uname) {
+      uname = decodeURIComponent(uname);
+      if (!confirm('Hapus akun karyawan "' + uname + '" secara permanen? Tindakan ini tidak dapat dibatalkan.')) return;
+      if (!confirm('Konfirmasi terakhir: akun login dan profil karyawan ini akan dihapus. Lanjutkan?')) return;
+      try {
+        const { error } = await sb.rpc('admin_delete_employee', { p_user_id: uid });
+        if (error) throw error;
+        recentPasswords.delete(String(uid));
+        alert('Akun karyawan "' + uname + '" berhasil dihapus.');
+        await loadEmployees();
+      } catch (e) { alert('Gagal menghapus akun: ' + (e?.message || e) + '\nPastikan fungsi SQL admin_delete_employee sudah dijalankan.'); }
+    }
+
+    async function toggleActive(uid, currentStatus) {
+      const nextStatus = !currentStatus;
+      if (!confirm('Ubah status akun menjadi ' + (nextStatus ? 'Aktif' : 'Nonaktif') + '?')) return;
+      try {
+        const { error } = await sb.rpc('admin_set_employee_active', { p_user_id: uid, p_active: nextStatus });
+        if (error) throw error;
+        await loadEmployees();
+      } catch (e) { alert('Gagal mengubah status akun: ' + (e?.message || e) + '\nPastikan fungsi SQL admin_set_employee_active sudah dijalankan.'); }
+    }
+
+    if (typeof sb !== 'undefined' && sb?.auth) sb.auth.getSession().then(x => { if (x.data.session) checkSession(); }).catch(e => console.error('Pemulihan sesi admin gagal:', e));
+  </script>
+</body>
+</html>
